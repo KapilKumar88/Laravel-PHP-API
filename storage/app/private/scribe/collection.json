@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "35701239-49c0-4e7f-9035-f1330e9f615f",
+        "_postman_id": "3fa8cbc5-1928-42e9-9a8a-4dc17d47ccc8",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -300,7 +300,7 @@
                         "header": [
                             {
                                 "key": "Content-Type",
-                                "value": "application\/json"
+                                "value": "multipart\/form-data"
                             },
                             {
                                 "key": "Accept",
@@ -308,8 +308,32 @@
                             }
                         ],
                         "body": {
-                            "mode": "raw",
-                            "raw": "{\"title\":\"architecto\",\"description\":\"Eius et animi quos velit et.\",\"status\":\"architecto\",\"files\":[\"architecto\"]}"
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "title",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "Title of the task"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Eius et animi quos velit et.",
+                                    "type": "text",
+                                    "description": "Description of the task"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "Status of the task and the value must be one of <code>open<\/code>, <code>in_progress<\/code>, or <code>close<\/code>."
+                                },
+                                {
+                                    "key": "files[]",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
                         },
                         "description": "This API endpoint is used to create the task"
                     },
@@ -427,11 +451,11 @@
                                 }
                             ]
                         },
-                        "method": "PUT",
+                        "method": "POST",
                         "header": [
                             {
                                 "key": "Content-Type",
-                                "value": "application\/json"
+                                "value": "multipart\/form-data"
                             },
                             {
                                 "key": "Accept",
@@ -439,8 +463,37 @@
                             }
                         ],
                         "body": {
-                            "mode": "raw",
-                            "raw": "{\"title\":\"architecto\",\"description\":\"Eius et animi quos velit et.\",\"status\":\"architecto\",\"files\":[\"architecto\"]}"
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "title",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "Title of the task"
+                                },
+                                {
+                                    "key": "description",
+                                    "value": "Eius et animi quos velit et.",
+                                    "type": "text",
+                                    "description": "Description of the task"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "architecto",
+                                    "type": "text",
+                                    "description": "Status of the task and the value must be one of <code>open<\/code>, <code>in_progress<\/code>, or <code>close<\/code>."
+                                },
+                                {
+                                    "key": "files[]",
+                                    "src": [],
+                                    "type": "file"
+                                },
+                                {
+                                    "key": "_method",
+                                    "value": "PUT",
+                                    "type": "text"
+                                }
+                            ]
                         },
                         "description": "This API endpoint update the specific task details in storage."
                     },

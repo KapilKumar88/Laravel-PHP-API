@@ -65,7 +65,7 @@ class TaskController extends Controller
      * @bodyParam title string required Title of the task
      * @bodyParam description string required Description of the task
      * @bodyParam status string required Status of the task and the value must be one of <code>open</code>, <code>in_progress</code>, or <code>close</code>.
-     * @bodyParam files array Files array to be upload
+     * @bodyParam files file[] Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).
      * @responseFile status=200 scenario="On Success" responses/task/create-task.json
      * @responseFile status=401 scenario="Unauthorized" responses/common/unauthenticated.json
      * @responseFile status=422 scenario="Validation errors" responses/task/validation-error.json
@@ -140,7 +140,7 @@ class TaskController extends Controller
      * @bodyParam title string Title of the task
      * @bodyParam description string Description of the task
      * @bodyParam status string required Status of the task and the value must be one of <code>open</code>, <code>in_progress</code>, or <code>close</code>.
-     * @bodyParam files array Files array to be upload
+     * @bodyParam files file[] Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).
      * @responseFile status=200 scenario="On Success" responses/common/success.json { "message" : "Task details updated successfully"}
      * @responseFile status=401 scenario="Unauthorized" responses/common/unauthenticated.json
      * @responseFile status=404 scenario="Not found" responses/common/error.json { "message" : "Task not found"}

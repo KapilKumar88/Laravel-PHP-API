@@ -1145,17 +1145,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request POST \
     "http://localhost:8000/api/v1/task" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
-    --header "Content-Type: application/json" \
+    --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --data "{
-    \"title\": \"architecto\",
-    \"description\": \"Eius et animi quos velit et.\",
-    \"status\": \"architecto\",
-    \"files\": [
-        \"architecto\"
-    ]
-}"
-</code></pre></div>
+    --form "title=architecto"\
+    --form "description=Eius et animi quos velit et."\
+    --form "status=architecto"\
+    --form "files[]=@/tmp/phpa8ke78fef4393jAGaEB" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1165,23 +1160,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 const headers = {
     "Authorization": "Bearer {YOUR_AUTH_KEY}",
-    "Content-Type": "application/json",
+    "Content-Type": "multipart/form-data",
     "Accept": "application/json",
 };
 
-let body = {
-    "title": "architecto",
-    "description": "Eius et animi quos velit et.",
-    "status": "architecto",
-    "files": [
-        "architecto"
-    ]
-};
+const body = new FormData();
+body.append('title', 'architecto');
+body.append('description', 'Eius et animi quos velit et.');
+body.append('status', 'architecto');
+body.append('files[]', document.querySelector('input[name="files[]"]').files[0]);
 
 fetch(url, {
     method: "POST",
     headers,
-    body: JSON.stringify(body),
+    body,
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -1267,7 +1259,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <form id="form-POSTapi-v1-task" data-method="POST"
       data-path="api/v1/task"
       data-authed="1"
-      data-hasfiles="0"
+      data-hasfiles="1"
       data-isarraybody="0"
       autocomplete="off"
       onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-task', this);">
@@ -1315,10 +1307,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="Content-Type"                data-endpoint="POSTapi-v1-task"
-               value="application/json"
+               value="multipart/form-data"
                data-component="header">
     <br>
-<p>Example: <code>application/json</code></p>
+<p>Example: <code>multipart/form-data</code></p>
             </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
@@ -1371,17 +1363,17 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>files</code></b>&nbsp;&nbsp;
-<small>string[]</small>&nbsp;
+<small>file[]</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
+                <input type="file" style="display: none"
                               name="files[0]"                data-endpoint="POSTapi-v1-task"
                data-component="body">
-        <input type="text" style="display: none"
+        <input type="file" style="display: none"
                name="files[1]"                data-endpoint="POSTapi-v1-task"
                data-component="body">
     <br>
-<p>Files array to be upload</p>
+<p>Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).</p>
         </div>
         </form>
 
@@ -1603,17 +1595,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request PUT \
     "http://localhost:8000/api/v1/task/architecto" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
-    --header "Content-Type: application/json" \
+    --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --data "{
-    \"title\": \"architecto\",
-    \"description\": \"Eius et animi quos velit et.\",
-    \"status\": \"architecto\",
-    \"files\": [
-        \"architecto\"
-    ]
-}"
-</code></pre></div>
+    --form "title=architecto"\
+    --form "description=Eius et animi quos velit et."\
+    --form "status=architecto"\
+    --form "files[]=@/tmp/php9heg3vq7do1r2HDgcJC" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1623,23 +1610,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 const headers = {
     "Authorization": "Bearer {YOUR_AUTH_KEY}",
-    "Content-Type": "application/json",
+    "Content-Type": "multipart/form-data",
     "Accept": "application/json",
 };
 
-let body = {
-    "title": "architecto",
-    "description": "Eius et animi quos velit et.",
-    "status": "architecto",
-    "files": [
-        "architecto"
-    ]
-};
+const body = new FormData();
+body.append('title', 'architecto');
+body.append('description', 'Eius et animi quos velit et.');
+body.append('status', 'architecto');
+body.append('files[]', document.querySelector('input[name="files[]"]').files[0]);
 
 fetch(url, {
     method: "PUT",
     headers,
-    body: JSON.stringify(body),
+    body,
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -1721,7 +1705,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <form id="form-PUTapi-v1-task--id-" data-method="PUT"
       data-path="api/v1/task/{id}"
       data-authed="1"
-      data-hasfiles="0"
+      data-hasfiles="1"
       data-isarraybody="0"
       autocomplete="off"
       onsubmit="event.preventDefault(); executeTryOut('PUTapi-v1-task--id-', this);">
@@ -1773,10 +1757,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="Content-Type"                data-endpoint="PUTapi-v1-task--id-"
-               value="application/json"
+               value="multipart/form-data"
                data-component="header">
     <br>
-<p>Example: <code>application/json</code></p>
+<p>Example: <code>multipart/form-data</code></p>
             </div>
                                 <div style="padding-left: 28px; clear: unset;">
                 <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
@@ -1854,17 +1838,17 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>files</code></b>&nbsp;&nbsp;
-<small>string[]</small>&nbsp;
+<small>file[]</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
+                <input type="file" style="display: none"
                               name="files[0]"                data-endpoint="PUTapi-v1-task--id-"
                data-component="body">
-        <input type="text" style="display: none"
+        <input type="file" style="display: none"
                name="files[1]"                data-endpoint="PUTapi-v1-task--id-"
                data-component="body">
     <br>
-<p>Files array to be upload</p>
+<p>Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).</p>
         </div>
         </form>
 

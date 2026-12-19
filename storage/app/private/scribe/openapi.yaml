@@ -791,7 +791,7 @@ paths:
       requestBody:
         required: true
         content:
-          application/json:
+          multipart/form-data:
             schema:
               type: object
               properties:
@@ -810,11 +810,10 @@ paths:
                   nullable: true
                 files:
                   type: array
-                  description: 'Files array to be upload'
-                  example:
-                    - architecto
+                  description: 'Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).'
                   items:
                     type: string
+                    format: binary
                     nullable: true
               required:
                 - title
@@ -1036,7 +1035,7 @@ paths:
       requestBody:
         required: true
         content:
-          application/json:
+          multipart/form-data:
             schema:
               type: object
               properties:
@@ -1055,11 +1054,10 @@ paths:
                   nullable: true
                 files:
                   type: array
-                  description: 'Files array to be upload'
-                  example:
-                    - architecto
+                  description: 'Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).'
                   items:
                     type: string
+                    format: binary
                     nullable: true
               required:
                 - status

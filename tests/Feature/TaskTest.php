@@ -87,6 +87,16 @@ class TaskTest extends TestCase
         $this->assertStringEndsWith($media->path, $response->json('data.file_url.0'));
     }
 
+    public function test_file_over_2_mb_is_rejected()
+    {
+        $this->post('/api/v1/task', [
+            'title' => 'first', 'description' => 'demo',
+            'files' => [UploadedFile::fake()->create('big.txt', 2049, 'text/plain')],
+        ], ['Accept' => 'application/json'])->assertStatus(422)->assertJsonValidationErrors(['files.0']);
+
+        $this->assertSame(0, Task::count());
+    }
+
     public function test_show()
     {
         $task = $this->task();
