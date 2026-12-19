@@ -1,0 +1,140 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Media;
+use App\Models\Task;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\Sanctum;
+use Tests\TestCase;
+
+class TaskTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private $user;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Storage::fake('public');
+        $this->user = User::factory()->create();
+        Sanctum::actingAs($this->user);
+    }
+
+    private function task(array $attributes = []): Task
+    {
+        return Task::create($attributes + [
+            'user_id' => $this->user->id, 'title' => 'title', 'description' => 'description', 'status' => 'OPEN',
+        ]);
+    }
+
+    public function test_empty_list_is_404()
+    {
+        $this->getJson('/api/v1/task')->assertStatus(404)->assertExactJson(['success' => false, 'message' => 'No task found']);
+    }
+
+    public function test_list_only_shows_own_tasks()
+    {
+        $task = $this->task();
+        $this->task(['user_id' => User::factory()->create()->id]);
+
+        $response = $this->getJson('/api/v1/task')->assertStatus(200);
+
+        $this->assertSame([$task->id], array_column($response->json('data'), 'id'));
+        $this->assertEqualsCanonicalizing(
+            ['id', 'user_id', 'title', 'description', 'status', 'created_at', 'updated_at', 'file_url'],
+            array_keys($response->json('data.0'))
+        );
+    }
+
+    public function test_create_defaults_to_open()
+    {
+        $this->postJson('/api/v1/task', ['title' => 'first', 'description' => 'demo'])
+            ->assertStatus(201)
+            ->assertJson(['message' => 'Task created successfully', 'data' => ['status' => 'OPEN', 'user_id' => $this->user->id]]);
+    }
+
+    public function test_lowercase_status_is_stored_uppercase()
+    {
+        $id = $this->postJson('/api/v1/task', ['title' => 'first', 'description' => 'demo', 'status' => 'in_progress'])
+            ->assertStatus(201)->json('data.id');
+
+        $this->assertSame('IN_PROGRESS', Task::find($id)->status);
+    }
+
+    public function test_create_validation()
+    {
+        $this->postJson('/api/v1/task', ['title' => 'has space', 'status' => 'OPEN'])
+            ->assertStatus(422)->assertJsonValidationErrors(['title', 'description', 'status']);
+    }
+
+    public function test_create_with_files()
+    {
+        $response = $this->post('/api/v1/task', [
+            'title' => 'first', 'description' => 'demo',
+            'files' => [UploadedFile::fake()->create('notes.txt', 1, 'text/plain')],
+        ], ['Accept' => 'application/json'])->assertStatus(201);
+
+        $media = Media::sole();
+        Storage::disk('public')->assertExists($media->path);
+        $this->assertStringStartsWith('task-'.$response->json('data.id').'/', $media->path);
+        $this->assertSame('notes.txt', $media->original_file_name);
+        $this->assertStringEndsWith($media->path, $response->json('data.file_url.0'));
+    }
+
+    public function test_show()
+    {
+        $task = $this->task();
+
+        $this->getJson("/api/v1/task/{$task->id}")->assertStatus(200)->assertJson(['data' => ['id' => $task->id]]);
+    }
+
+    public function test_other_users_task_is_hidden()
+    {
+        $task = $this->task(['user_id' => User::factory()->create()->id]);
+
+        $this->getJson("/api/v1/task/{$task->id}")->assertStatus(404);
+        $this->putJson("/api/v1/task/{$task->id}", ['status' => 'close'])->assertStatus(404);
+        $this->deleteJson("/api/v1/task/{$task->id}")->assertStatus(404);
+        $this->assertSame('OPEN', $task->fresh()->status);
+    }
+
+    public function test_update()
+    {
+        $task = $this->task();
+
+        $this->putJson("/api/v1/task/{$task->id}", ['title' => 'changed', 'status' => 'close'])
+            ->assertStatus(200)->assertExactJson(['success' => true, 'message' => 'Task details updated successfully']);
+
+        $this->assertSame('changed', $task->fresh()->title);
+        $this->assertSame('CLOSE', $task->fresh()->status);
+    }
+
+    public function test_update_requires_status()
+    {
+        $task = $this->task();
+
+        $this->patchJson("/api/v1/task/{$task->id}", ['title' => 'changed'])
+            ->assertStatus(422)->assertJsonValidationErrors(['status']);
+    }
+
+    public function test_delete_removes_media_rows()
+    {
+        $task = $this->task();
+        $task->media()->create([
+            'file_name' => 'a.txt', 'original_file_name' => 'a.txt', 'mime_type' => 'text/plain',
+            'size' => 1, 'extension' => 'txt', 'path' => "task-{$task->id}/a.txt",
+        ]);
+
+        $this->deleteJson("/api/v1/task/{$task->id}")
+            ->assertStatus(200)->assertExactJson(['success' => true, 'message' => 'Task deleted successfully']);
+
+        $this->assertNull(Task::find($task->id));
+        $this->assertSame(0, Media::count());
+    }
+}

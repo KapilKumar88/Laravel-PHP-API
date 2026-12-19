@@ -12,7 +12,7 @@ class Task extends Model
 
     /**
      * append attibute to every model
-     * 
+     *
      * @var array
      */
     protected $appends = ['file_url'];
@@ -31,13 +31,14 @@ class Task extends Model
         'user_id',
         'title',
         'description',
-        'status'
+        'status',
     ];
 
     /**
      * Get the created_at date
-     * @param date $value
-     * @return date 
+     *
+     * @param  date  $value
+     * @return date
      */
     public function getCreatedAtAttribute($value)
     {
@@ -46,8 +47,9 @@ class Task extends Model
 
     /**
      * Get the updated_at date
-     * @param date $value
-     * @return date 
+     *
+     * @param  date  $value
+     * @return date
      */
     public function getUpdatedAtAttribute($value)
     {
@@ -62,25 +64,21 @@ class Task extends Model
         return $this->morphMany(Media::class, 'model');
     }
 
-
     /**
      * get media urls
-     * 
      */
     public function getFileUrlAttribute()
     {
-        $media =  $this->media->map(function ($item, $key) {
+        $media = $this->media->map(function ($item, $key) {
             return Storage::disk(UPLOAD_DISK)->url($item->path);
         })->all();
 
         return $media;
     }
 
-
-    public static function boot()
+    protected static function booted(): void
     {
-        parent::boot();
-        self::deleting(function ($task) { 
+        static::deleting(function ($task) {
             $task->media()->each(function ($media) {
                 $media->delete();
             });
