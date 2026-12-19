@@ -59,7 +59,6 @@ Controller actions wrap their body in `try/catch` and call `sendInternalError` i
 - `TaskApiRequest` switches rules by HTTP method. `status` is **required** on PUT/PATCH and optional on POST.
 - `title` uses `alpha_dash`, so spaces are rejected; `name` on register does too.
 - Register and forgot-password validate `email:rfc,dns`, which needs working DNS.
-- Register and login require `alpha_num` passwords, but the web reset form accepts any characters. A password reset to one containing symbols cannot log in through the API.
 - Passing `$conditions` to `BaseRepository::delete()` fails, because it calls `destroy()` on a query builder.
 
 ## API docs

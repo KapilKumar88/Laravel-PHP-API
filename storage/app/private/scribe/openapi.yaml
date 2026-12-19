@@ -152,7 +152,7 @@ paths:
                   example: zbailey@example.net
                 password:
                   type: string
-                  description: 'Must contain only letters and numbers. Must be at least 8 characters.'
+                  description: 'Must be at least 8 characters.'
                   example: '-0pBNvYgxw'
               required:
                 - name
@@ -301,8 +301,8 @@ paths:
                   example: gbailey@example.net
                 password:
                   type: string
-                  description: 'Must contain only letters and numbers. Must be at least 8 characters.'
-                  example: '+-0pBNvYgxwmi/#iw'
+                  description: ''
+                  example: '|]|{+-'
               required:
                 - email
                 - password
@@ -814,7 +814,6 @@ paths:
                   items:
                     type: string
                     format: binary
-                    nullable: true
               required:
                 - title
                 - description
@@ -1058,7 +1057,6 @@ paths:
                   items:
                     type: string
                     format: binary
-                    nullable: true
               required:
                 - status
     delete:

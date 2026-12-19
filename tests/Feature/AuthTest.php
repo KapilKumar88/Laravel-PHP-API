@@ -51,6 +51,20 @@ class AuthTest extends TestCase
             ->assertJsonValidationErrors(['name', 'email', 'password']);
     }
 
+    public function test_password_with_symbols_works_for_register_reset_and_login()
+    {
+        $this->postJson('/api/v1/register', ['name' => 'someone', 'email' => self::EMAIL, 'password' => 'p@ss word!1'])
+            ->assertStatus(201);
+        $this->postJson('/api/v1/login', ['email' => self::EMAIL, 'password' => 'p@ss word!1'])->assertStatus(200);
+
+        $this->post('/reset-password', [
+            'token' => Password::createToken(User::sole()), 'email' => self::EMAIL,
+            'password' => 'n3w-p@ssword', 'password_confirmation' => 'n3w-p@ssword',
+        ])->assertRedirect('/success');
+
+        $this->postJson('/api/v1/login', ['email' => self::EMAIL, 'password' => 'n3w-p@ssword'])->assertStatus(200);
+    }
+
     public function test_login()
     {
         $this->user();

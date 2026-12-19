@@ -356,7 +356,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="-0pBNvYgxw"
                data-component="body">
     <br>
-<p>Must contain only letters and numbers. Must be at least 8 characters. Example: <code>-0pBNvYgxw</code></p>
+<p>Must be at least 8 characters. Example: <code>-0pBNvYgxw</code></p>
         </div>
         </form>
 
@@ -379,7 +379,7 @@ and password</p>
     --header "Accept: application/json" \
     --data "{
     \"email\": \"gbailey@example.net\",
-    \"password\": \"+-0pBNvYgxwmi\\/#iw\"
+    \"password\": \"|]|{+-\"
 }"
 </code></pre></div>
 
@@ -396,7 +396,7 @@ const headers = {
 
 let body = {
     "email": "gbailey@example.net",
-    "password": "+-0pBNvYgxwmi\/#iw"
+    "password": "|]|{+-"
 };
 
 fetch(url, {
@@ -570,10 +570,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-login"
-               value="+-0pBNvYgxwmi/#iw"
+               value="|]|{+-"
                data-component="body">
     <br>
-<p>Must contain only letters and numbers. Must be at least 8 characters. Example: <code>+-0pBNvYgxwmi/#iw</code></p>
+<p>Example: <code>|]|{+-</code></p>
         </div>
         </form>
 
@@ -1150,7 +1150,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phpomma63d68cag0GbEieo" </code></pre></div>
+    --form "files[]=@/tmp/phpefeap42qtm758KCloJD" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1600,7 +1600,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phpuo8551s6vck7dpkpFpp" </code></pre></div>
+    --form "files[]=@/tmp/phpvh6v4p3hriqlbjNoonE" </code></pre></div>
 
 
 <div class="javascript-example">

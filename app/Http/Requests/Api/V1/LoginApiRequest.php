@@ -25,7 +25,7 @@ class LoginApiRequest extends FormRequest
     {
         return [
             'email' => 'required|max:255|email',
-            'password' => 'required|min:8|alpha_num'
+            'password' => 'required|string'
         ];
     }
 }

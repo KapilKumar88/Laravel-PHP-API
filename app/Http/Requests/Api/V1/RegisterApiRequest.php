@@ -26,7 +26,7 @@ class RegisterApiRequest extends FormRequest
         return [
             'name'      => 'required|max:255|string|alpha_dash',
             'email'     => 'required|max:255|email:rfc,dns|unique:users',
-            'password'  => 'required|min:8|alpha_num'
+            'password'  => 'required|string|min:8'
         ];
     }
 }
