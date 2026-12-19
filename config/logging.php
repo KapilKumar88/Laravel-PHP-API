@@ -135,6 +135,12 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        'customerrorlog' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/error_log.log'),
+            'level' => 'debug',
+        ],
+
     ],
 
 ];
