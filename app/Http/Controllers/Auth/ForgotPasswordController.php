@@ -38,6 +38,7 @@ class ForgotPasswordController extends Controller
                     ])->save();
 
                     $user->setRememberToken(Str::random(60));
+                    $user->tokens()->delete();
 
                     event(new PasswordReset($user));
                 }

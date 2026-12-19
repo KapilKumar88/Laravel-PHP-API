@@ -94,6 +94,15 @@ class AuthTest extends TestCase
         $this->post('/reset-password', [])->assertStatus(429);
     }
 
+    public function test_api_token_expires_after_30_days()
+    {
+        $token = $this->user()->createToken('API token')->plainTextToken;
+
+        $this->travel(31)->days();
+
+        $this->withToken($token)->getJson('/api/v1/user')->assertStatus(401);
+    }
+
     public function test_logout_revokes_only_the_current_token()
     {
         $user = $this->user();
@@ -125,6 +134,7 @@ class AuthTest extends TestCase
     public function test_password_can_be_reset_from_the_web_form()
     {
         $user = $this->user();
+        $user->createToken('before reset');
         $token = Password::createToken($user);
 
         $this->get("/reset-password/{$token}?email=".self::EMAIL)->assertStatus(200)->assertSee($token);
@@ -135,6 +145,7 @@ class AuthTest extends TestCase
         ])->assertRedirect('/success');
 
         $this->assertTrue(Hash::check('newpassword1', $user->fresh()->password));
+        $this->assertSame(0, $user->tokens()->count());
         $this->get('/success')->assertStatus(200);
     }
 }
