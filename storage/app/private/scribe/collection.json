@@ -1,0 +1,606 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8000"
+        }
+    ],
+    "info": {
+        "name": "Laravel API Documentation",
+        "_postman_id": "5f52e1b1-a533-4cba-8905-2a0e1ecbfa63",
+        "description": "",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "description": "",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/register",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/register"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"password\":\"-0pBNvYgxw\"}"
+                        },
+                        "description": "This endpoint helps you to register the user in the\napplication by entering the email, name, password",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"User registered successfully\",\r\n    \"data\": {\r\n        \"name\": \"client\",\r\n        \"email\": \"client@mail.com\",\r\n        \"updated_at\": \"2021-02-14 14:15:49\",\r\n        \"created_at\": \"2021-02-14 14:15:49\",\r\n        \"id\": 23\r\n    }\r\n}",
+                            "name": "On success"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"name\": [\r\n            \"The name field is required.\"\r\n        ],\r\n        \"email\": [\r\n            \"The E-Mail Address field is required.\"\r\n        ],\r\n        \"password\": [\r\n            \"The Password field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "name": "Validation error"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\",\"password\":\"+-0pBNvYgxwmi\\\/#iw\"}"
+                        },
+                        "description": "This api endpoint help Login user to application by entering the email\nand password",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"Login successfull\",\r\n    \"data\": {\r\n        \"token\": \"2|Vltso7paTw28uJ0BXtSuaEDVOTTC9Ro08jVvwjqn\"\r\n    }\r\n}",
+                            "name": "On success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Credentials does not match\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"User does not exists\"\r\n}",
+                            "name": "Not found"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"email\": [\r\n            \"The E-Mail Address field is required.\"\r\n        ],\r\n        \"password\": [\r\n            \"The Password field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "name": "Validation error"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Forgot Password",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/forgot-password",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/forgot-password"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"gbailey@example.net\"}"
+                        },
+                        "description": "This api endpoint help the user to reset password\nby sending the link to user email",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"We have emailed your password reset link!\"\r\n}",
+                            "name": "Success"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"email\": [\r\n            \"The E-Mail Address field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "name": "Validation error"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/logout"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This api endpoint revoke the access token provides by login api"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n     \"success\": true,\n     \"message\": \"Logout successfully\"\n}",
+                            "name": "On success"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        },
+                        {
+                            "header": [],
+                            "code": 503,
+                            "body": "{\n     \"success\": false,\n     \"message\": \"Something went wrong please try again.\"\n}",
+                            "name": "Service Unavailable"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Task",
+            "description": "",
+            "item": [
+                {
+                    "name": "Task List",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/task",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/task"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This API endpoint is used to get the list of all\ntask created by the user"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"Tasks retrived successfully\",\r\n    \"data\": [\r\n        {\r\n            \"id\": 1,\r\n            \"user_id\": 20,\r\n            \"title\": \"Sit.\",\r\n            \"description\": \"I wonder what they said. The executioner's.\",\r\n            \"status\": \"IN_PROGRESS\",\r\n            \"created_at\": \"2021-02-14 13:49:55\",\r\n            \"updated_at\": \"2021-02-14 13:49:55\",\r\n            \"file_url\": [\r\n                \"http:\/\/laravel-api.test\/storage\/task-1\/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png\",\r\n                \"http:\/\/laravel-api.test\/storage\/task-1\/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png\",\r\n                \"http:\/\/laravel-api.test\/storage\/task-1\/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv\"\r\n              ]\r\n        },\r\n        {\r\n            \"id\": 16,\r\n            \"user_id\": 20,\r\n            \"title\": \"Maiores.\",\r\n            \"description\": \"March Hare. The Hatter opened his eyes very wide on hearing this.\",\r\n            \"status\": \"OPEN\",\r\n            \"created_at\": \"2021-02-14 13:49:56\",\r\n            \"updated_at\": \"2021-02-14 13:49:56\",\r\n            \"file_url\": []\r\n        },\r\n        {\r\n            \"id\": 29,\r\n            \"user_id\": 20,\r\n            \"title\": \"Id.\",\r\n            \"description\": \"Duchess. 'Everything's got a moral, if only you can have no answers.' 'If you please.\",\r\n            \"status\": \"OPEN\",\r\n            \"created_at\": \"2021-02-14 13:49:57\",\r\n            \"updated_at\": \"2021-02-14 13:49:57\",\r\n            \"file_url\": []\r\n        },\r\n        {\r\n            \"id\": 71,\r\n            \"user_id\": 20,\r\n            \"title\": \"Incidunt maiores.\",\r\n            \"description\": \"Queen, 'and he shall tell you my.\",\r\n            \"status\": \"CLOSE\",\r\n            \"created_at\": \"2021-02-14 13:50:00\",\r\n            \"updated_at\": \"2021-02-14 13:50:00\",\r\n            \"file_url\": []\r\n        },\r\n        {\r\n            \"id\": 96,\r\n            \"user_id\": 20,\r\n            \"title\": \"Asperiores.\",\r\n            \"description\": \"Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned.\",\r\n            \"status\": \"IN_PROGRESS\",\r\n            \"created_at\": \"2021-02-14 13:50:02\",\r\n            \"updated_at\": \"2021-02-14 13:50:02\",\r\n            \"file_url\": []\r\n        }\r\n    ]\r\n}",
+                            "name": "On Success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Fail\"\r\n}",
+                            "name": "Not found"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Create Task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/task",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/task"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"architecto\",\"description\":\"Eius et animi quos velit et.\",\"status\":\"architecto\",\"files\":[\"architecto\"]}"
+                        },
+                        "description": "This API endpoint is used to create the task"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"Task created successfully\",\r\n    \"data\": {\r\n      \"title\": \"veritatis\",\r\n      \"description\": \"qui\",\r\n      \"status\": \"open\",\r\n      \"user_id\": 21,\r\n      \"updated_at\": \"2021-05-16 11:46:55\",\r\n      \"created_at\": \"2021-05-16 11:46:55\",\r\n      \"id\": 116,\r\n      \"file_url\": [\r\n        \"http:\/\/laravel-api.test\/storage\/task-116\/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png\",\r\n        \"http:\/\/laravel-api.test\/storage\/task-116\/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png\",\r\n        \"http:\/\/laravel-api.test\/storage\/task-116\/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv\"\r\n      ]\r\n    }\r\n  }",
+                            "name": "On Success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"title\": [\r\n            \"The Title field is required.\"\r\n        ],\r\n        \"description\": [\r\n            \"The Description field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "name": "Validation errors"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Show Task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/task\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/task\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "architecto",
+                                    "description": "The ID of the task."
+                                },
+                                {
+                                    "id": "task",
+                                    "key": "task",
+                                    "value": 16,
+                                    "description": "The ID of the task."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This API endpoint is used to show a particular task\nof the user"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"Task details fetched successfully\",\r\n    \"data\": {\r\n        \"id\": 96,\r\n        \"user_id\": 20,\r\n        \"title\": \"Asperiores.\",\r\n        \"description\": \"Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned.\",\r\n        \"status\": \"IN_PROGRESS\",\r\n        \"created_at\": \"2021-02-14 13:50:02\",\r\n        \"updated_at\": \"2021-02-14 13:50:02\",\r\n        \"file_url\":[]\r\n    }\r\n}",
+                            "name": "On Success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Task does not exists\"}",
+                            "name": "Not found"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Edit\/Update Task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/task\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/task\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "architecto",
+                                    "description": "The ID of the task."
+                                },
+                                {
+                                    "id": "task",
+                                    "key": "task",
+                                    "value": 16,
+                                    "description": "The ID of the task."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"architecto\",\"description\":\"Eius et animi quos velit et.\",\"status\":\"architecto\",\"files\":[\"architecto\"]}"
+                        },
+                        "description": "This API endpoint update the specific task details in storage."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Task details updated successfully\"}",
+                            "name": "On Success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Task not found\"}",
+                            "name": "Not found"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"title\": [\r\n            \"The Title field is required.\"\r\n        ],\r\n        \"description\": [\r\n            \"The Description field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "name": "Validation errors"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                },
+                {
+                    "name": "Delete Task",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/task\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/task\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "architecto",
+                                    "description": "The ID of the task."
+                                },
+                                {
+                                    "id": "task",
+                                    "key": "task",
+                                    "value": 16,
+                                    "description": "The ID of the task."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "This API endpoint delete the task"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Task deleted successfully\"}",
+                            "name": "On Success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Task not found\"}",
+                            "name": "Not found"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        },
+                        {
+                            "header": [],
+                            "code": 503,
+                            "body": "{\"success\":false,\"message\":\"Something went wrong please try again\"}",
+                            "name": "Service unavailable"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "User",
+            "description": "",
+            "item": [
+                {
+                    "name": "Profile",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/user"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Show user profile"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"User profile retrived successfully\",\r\n    \"data\": {\r\n        \"id\": 20,\r\n        \"name\": \"Nathanael Brown\",\r\n        \"email\": \"heath78@example.net\",\r\n        \"email_verified_at\": \"2021-02-14T13:49:53.000000Z\",\r\n        \"created_at\": \"2021-02-14 13:49:55\",\r\n        \"updated_at\": \"2021-02-14 13:49:55\"\r\n    }\r\n}",
+                            "name": "On success"
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
+                            "name": "Unauthorized"
+                        },
+                        {
+                            "header": [],
+                            "code": 500,
+                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Internal server error.\",\r\n    \"error_id\": \"7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2\"\r\n}",
+                            "name": "Internal server error"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "key",
+                "type": "string"
+            }
+        ]
+    }
+}
