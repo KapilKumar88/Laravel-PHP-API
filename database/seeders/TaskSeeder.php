@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Task;
-use Faker\Factory;
 use Illuminate\Database\Seeder;
 
 class TaskSeeder extends Seeder
