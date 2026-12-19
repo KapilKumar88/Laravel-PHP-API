@@ -1,0 +1,12 @@
+{
+    "name": "Laravel Sanctum API",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/var/www/html",
+    "shutdownAction": "stopCompose",
+    "customizations": {
+        "vscode": {
+            "extensions": ["bmewburn.vscode-intelephense-client"]
+        }
+    }
+}
