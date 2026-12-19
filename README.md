@@ -1,20 +1,22 @@
-## Laravel + Sanctum
+## Laravel 13 + Sanctum
 
 It is demo project for demonstrating the RESTfull api with laravel and sanctum and uses scribe package to create the api documentaion.
+
+The Laravel 8 version of this project is on the [`8.x` branch](https://github.com/KapilKumar88/Laravel-PHP-API/tree/8.x).
 
 ## How to use
 
 Clone the repository, then pick one of the options below.
 
-    git clone https://github.com/KapilKumar88/Laravel-V8--API.git
-    cd Laravel-V8--API
+    git clone https://github.com/KapilKumar88/Laravel-PHP-API.git
+    cd Laravel-PHP-API
 
 | Option | You need |
 |---|---|
 | 1. Everything in Docker | Docker |
 | 2. Dev container | Docker, VS Code, Dev Containers extension |
-| 3. Database and Mailpit in Docker | Docker, PHP 8.0, Composer |
-| 4. Without Docker | PHP 8.0, Composer, MySQL |
+| 3. Database and Mailpit in Docker | Docker, PHP 8.3+, Composer |
+| 4. Without Docker | PHP 8.3+, Composer, MySQL |
 
 Options 1 to 3 use the same ports and database volume, so run one at a time. The Docker setup is for local development only.
 
@@ -64,6 +66,8 @@ Then:
     php artisan migrate --seed
     php artisan storage:link
     php artisan serve
+
+To run the tests with option 3 or 4, first create an empty MySQL database named `laravel_testing`. With option 3 it already exists.
 
 ### 4. Without Docker
 
