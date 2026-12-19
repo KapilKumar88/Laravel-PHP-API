@@ -206,22 +206,6 @@ paths:
                   message:
                     type: string
                     example: 'Credentials does not match'
-        404:
-          description: 'Not found'
-          content:
-            application/json:
-              schema:
-                type: object
-                example:
-                  success: false
-                  message: 'User does not exists'
-                properties:
-                  success:
-                    type: boolean
-                    example: false
-                  message:
-                    type: string
-                    example: 'User does not exists'
         422:
           description: 'Validation error'
           content:
@@ -322,14 +306,14 @@ paths:
                 type: object
                 example:
                   success: true
-                  message: 'We have emailed your password reset link!'
+                  message: 'If that email address is registered, we have sent it a password reset link.'
                 properties:
                   success:
                     type: boolean
                     example: true
                   message:
                     type: string
-                    example: 'We have emailed your password reset link!'
+                    example: 'If that email address is registered, we have sent it a password reset link.'
         422:
           description: 'Validation error'
           content:

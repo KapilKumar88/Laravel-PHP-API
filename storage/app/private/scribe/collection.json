@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "051051a9-0722-4619-9f3b-2b3deb492d13",
+        "_postman_id": "6738399d-5de6-4809-a51f-bf5bb0462d7b",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -113,12 +113,6 @@
                         },
                         {
                             "header": [],
-                            "code": 404,
-                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"User does not exists\"\r\n}",
-                            "name": "Not found"
-                        },
-                        {
-                            "header": [],
                             "code": 422,
                             "body": "{\n    \"message\": \"The email field is required. (and 1 more error)\",\n    \"errors\": {\n        \"email\": [\n            \"The email field is required.\"\n        ],\n        \"password\": [\n            \"The password field is required.\"\n        ]\n    }\n}",
                             "name": "Validation error"
@@ -170,7 +164,7 @@
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\r\n    \"success\": true,\r\n    \"message\": \"We have emailed your password reset link!\"\r\n}",
+                            "body": "{\n    \"success\": true,\n    \"message\": \"If that email address is registered, we have sent it a password reset link.\"\n}\n",
                             "name": "Success"
                         },
                         {

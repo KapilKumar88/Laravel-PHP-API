@@ -1,4 +1,4 @@
 {
     "success": true,
-    "message": "We have emailed your password reset link!"
+    "message": "If that email address is registered, we have sent it a password reset link."
 }

@@ -432,16 +432,6 @@ fetch(url, {
 }</code>
  </pre>
             <blockquote>
-            <p>Example response (404, Not found):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: false,
-    &quot;message&quot;: &quot;User does not exists&quot;
-}</code>
- </pre>
-            <blockquote>
             <p>Example response (422, Validation error):</p>
         </blockquote>
                 <pre>
@@ -630,7 +620,7 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;success&quot;: true,
-    &quot;message&quot;: &quot;We have emailed your password reset link!&quot;
+    &quot;message&quot;: &quot;If that email address is registered, we have sent it a password reset link.&quot;
 }</code>
  </pre>
             <blockquote>
@@ -1165,7 +1155,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phppdjdvlrg39062eEddIF" </code></pre></div>
+    --form "files[]=@/tmp/phpjnn4bvbsmonp4OgJChI" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1615,7 +1605,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/php75rlh0jr5rb52lliAFG" </code></pre></div>
+    --form "files[]=@/tmp/php269rjo928smedNLmPoJ" </code></pre></div>
 
 
 <div class="javascript-example">

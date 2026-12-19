@@ -44,6 +44,11 @@ class ForgotPasswordController extends Controller
                 }
             );
 
+            // Report an unknown email like a bad token, so the form does not reveal accounts.
+            if ($status === Password::INVALID_USER) {
+                $status = Password::INVALID_TOKEN;
+            }
+
             return $status == Password::PASSWORD_RESET
                         ? redirect()->route('success')->with('status', __($status))
                         : back()->withErrors(['email' => [__($status)]]);

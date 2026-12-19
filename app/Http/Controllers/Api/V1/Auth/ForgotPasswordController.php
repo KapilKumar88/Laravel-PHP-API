@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\V1\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\ForgotPasswordApiRequest;
-use App\Repositories\User\UserRepositoryInterface;
 use Illuminate\Support\Facades\Password;
 
 /**
@@ -26,26 +25,15 @@ class ForgotPasswordController extends Controller
      * @param App\Http\Requests\Api\V1\ForgotPasswordRequest $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(ForgotPasswordApiRequest $request, UserRepositoryInterface $userRepository)
+    public function __invoke(ForgotPasswordApiRequest $request)
     {
         try {
-            $email  = $request->only('email');
-            $exists = $userRepository->exists(['email' => $email]);
+            $email = $request->only('email');
 
-            if($exists){
-                $status = Password::sendResetLink($email);
-                
-                if($status === Password::RESET_LINK_SENT){
-                    return $this->sendResponse(__($status));
-                } else if($status === Password::RESET_THROTTLED){
-                    return $this->sendError('Too many request. '.__($status), HTTP_TOO_MANY_REQUESTS);
-                }else{
-                    return $this->sendError(__($status));
-                }
+            // Send after responding, so the response time does not reveal whether the account exists.
+            defer(fn () => Password::sendResetLink($email));
 
-            }else{
-                return $this->sendError('We can\'t find a user with that email address.');
-            }
+            return $this->sendResponse('If that email address is registered, we have sent it a password reset link.');
         } catch (\Throwable $th) {
             return $this->sendInternalError([
                                 'class' => __CLASS__,

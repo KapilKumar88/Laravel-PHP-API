@@ -81,7 +81,7 @@ class AuthTest extends TestCase
         $this->postJson('/api/v1/login', ['email' => self::EMAIL, 'password' => 'wrongpass1'])
             ->assertStatus(401)->assertExactJson(['success' => false, 'message' => 'Credentials does not match']);
         $this->postJson('/api/v1/login', ['email' => 'nobody@example.com', 'password' => 'password123'])
-            ->assertStatus(404)->assertExactJson(['success' => false, 'message' => 'User does not exists']);
+            ->assertStatus(401)->assertExactJson(['success' => false, 'message' => 'Credentials does not match']);
         $this->postJson('/api/v1/login', [])->assertStatus(422)->assertJsonValidationErrors(['email', 'password']);
     }
 
@@ -95,7 +95,7 @@ class AuthTest extends TestCase
         }
 
         $this->postJson('/api/v1/login', ['email' => strtoupper(self::EMAIL)] + $attempt)->assertStatus(429);
-        $this->postJson('/api/v1/login', ['email' => 'nobody@example.com'] + $attempt)->assertStatus(404);
+        $this->postJson('/api/v1/login', ['email' => 'nobody@example.com'] + $attempt)->assertStatus(401);
     }
 
     public function test_password_reset_submission_is_rate_limited()
@@ -139,9 +139,29 @@ class AuthTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
-    public function test_forgot_password_unknown_email()
+    public function test_forgot_password_answers_the_same_for_known_unknown_and_throttled_emails()
     {
-        $this->getJson('/api/v1/forgot-password?email=nobody@example.com')->assertStatus(404);
+        Notification::fake();
+        $user = $this->user();
+        $expected = ['success' => true, 'message' => 'If that email address is registered, we have sent it a password reset link.'];
+
+        foreach ([self::EMAIL, self::EMAIL, 'nobody@example.com'] as $email) {
+            $this->getJson('/api/v1/forgot-password?email='.$email)->assertStatus(200)->assertExactJson($expected);
+        }
+
+        Notification::assertSentToTimes($user, ResetPassword::class, 1);
+    }
+
+    public function test_reset_form_does_not_reveal_whether_an_email_is_registered()
+    {
+        $this->user();
+
+        foreach ([self::EMAIL, 'nobody@example.com'] as $email) {
+            $this->post('/reset-password', [
+                'token' => 'wrong-token', 'email' => $email,
+                'password' => 'newpassword1', 'password_confirmation' => 'newpassword1',
+            ])->assertSessionHasErrors(['email' => __(Password::INVALID_TOKEN)]);
+        }
     }
 
     public function test_password_can_be_reset_from_the_web_form()
