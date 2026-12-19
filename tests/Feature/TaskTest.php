@@ -21,6 +21,7 @@ class TaskTest extends TestCase
     {
         parent::setUp();
 
+        Storage::fake('local');
         Storage::fake('public');
         $this->user = User::factory()->create();
         Sanctum::actingAs($this->user);
@@ -75,16 +76,19 @@ class TaskTest extends TestCase
 
     public function test_create_with_files()
     {
+        $this->freezeTime();
+
         $response = $this->post('/api/v1/task', [
             'title' => 'first', 'description' => 'demo',
             'files' => [UploadedFile::fake()->create('notes.txt', 1, 'text/plain')],
         ], ['Accept' => 'application/json'])->assertStatus(201);
 
         $media = Media::sole();
-        Storage::disk('public')->assertExists($media->path);
+        Storage::disk('local')->assertExists($media->path);
         $this->assertStringStartsWith('task-'.$response->json('data.id').'/', $media->path);
         $this->assertSame('notes.txt', $media->original_file_name);
-        $this->assertStringEndsWith($media->path, $response->json('data.file_url.0'));
+        $url = $response->json('data.file_url.0');
+        $this->assertStringContainsString($media->path.'?expiration='.now()->addMinutes(30)->timestamp, $url);
     }
 
     public function test_file_over_2_mb_is_rejected()
@@ -95,6 +99,19 @@ class TaskTest extends TestCase
         ], ['Accept' => 'application/json'])->assertStatus(422)->assertJsonValidationErrors(['files.0']);
 
         $this->assertSame(0, Task::count());
+    }
+
+    public function test_migration_moves_existing_attachments_to_the_private_disk()
+    {
+        Storage::disk('public')->put('task-1/a.txt', 'a');
+        Storage::disk('public')->put('avatar.txt', 'keep');
+        $migration = require database_path('migrations/2026_12_19_112814_move_task_attachments_to_private_disk.php');
+
+        $migration->up();
+
+        $this->assertSame('a', Storage::disk('local')->get('task-1/a.txt'));
+        Storage::disk('public')->assertMissing('task-1/a.txt');
+        Storage::disk('public')->assertExists('avatar.txt');
     }
 
     public function test_show()
@@ -133,7 +150,7 @@ class TaskTest extends TestCase
             ->assertStatus(422)->assertJsonValidationErrors(['status']);
     }
 
-    public function test_delete_removes_media_rows()
+    public function test_delete_removes_media_rows_and_files()
     {
         $task = $this->task();
         $task->media()->create([
@@ -141,10 +158,13 @@ class TaskTest extends TestCase
             'size' => 1, 'extension' => 'txt', 'path' => "task-{$task->id}/a.txt",
         ]);
 
+        Storage::disk('local')->put("task-{$task->id}/a.txt", 'a');
+
         $this->deleteJson("/api/v1/task/{$task->id}")
             ->assertStatus(200)->assertExactJson(['success' => true, 'message' => 'Task deleted successfully']);
 
         $this->assertNull(Task::find($task->id));
         $this->assertSame(0, Media::count());
+        Storage::disk('local')->assertMissing("task-{$task->id}/a.txt");
     }
 }

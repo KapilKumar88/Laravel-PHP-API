@@ -70,7 +70,7 @@ class Task extends Model
     public function getFileUrlAttribute()
     {
         $media = $this->media->map(function ($item, $key) {
-            return Storage::disk(UPLOAD_DISK)->url($item->path);
+            return Storage::disk(UPLOAD_DISK)->temporaryUrl($item->path, now()->addMinutes(UPLOAD_URL_MINUTES));
         })->all();
 
         return $media;

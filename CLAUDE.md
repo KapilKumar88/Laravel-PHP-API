@@ -15,7 +15,6 @@ composer install
 cp .env.example .env            # then set MySQL credentials (default DB: laravel_rest_api)
 php artisan key:generate
 php artisan migrate --seed      # 20 users (password: "password"), 100 tasks
-php artisan storage:link        # required for uploaded-file URLs to resolve
 php artisan serve               # API docs and Postman collection at /docs
 
 php artisan test                                        # all tests
@@ -50,9 +49,9 @@ Controller actions wrap their body in `try/catch` and call `sendInternalError` i
 
 **Framework setup:** routing, middleware and exception rendering are in `bootstrap/app.php`, providers in `bootstrap/providers.php`, rate limits in `AppServiceProvider`. `config/cache.php`, `session.php` and `queue.php` default to file/sync because there are no database tables for them, and `config/auth.php` keeps the `password_resets` table name.
 
-**Globals:** `app/Constants/constants.php` (autoloaded through composer) defines the `HTTP_*` status constants and `UPLOAD_DISK`. `app/Helpers/helpers.php` is also autoloaded.
+**Globals:** `app/Constants/constants.php` (autoloaded through composer) defines the `HTTP_*` status constants, `UPLOAD_DISK` and `UPLOAD_URL_MINUTES`. `app/Helpers/helpers.php` is also autoloaded.
 
-**File uploads:** `Media` is a polymorphic (`model`) attachment. `TaskController::uploadTaskFiles` stores files under `task-{id}/` on `UPLOAD_DISK`. `Task` appends a `file_url` array and hides the `media` relation, so serializing a list of tasks queries media once per task. Deleting a task removes its `Media` rows through a model event, but the files stay on disk.
+**File uploads:** `Media` is a polymorphic (`model`) attachment. `TaskController::uploadTaskFiles` stores files under `task-{id}/` on `UPLOAD_DISK` (private). `Task` appends a `file_url` array of signed links that expire after 30 minutes and hides the `media` relation, so serializing a list of tasks queries media once per task. Deleting a task removes its `Media` rows and files through model events.
 
 ## Gotchas
 

@@ -13,6 +13,4 @@ php artisan migrate --force
 users=$(php -r '$db = new PDO("mysql:host=".getenv("DB_HOST").";dbname=".getenv("DB_DATABASE"), getenv("DB_USERNAME"), getenv("DB_PASSWORD")); echo $db->query("SELECT COUNT(*) FROM users")->fetchColumn();')
 [ "$users" != "0" ] || php artisan db:seed --force
 
-[ -L public/storage ] || php artisan storage:link
-
 exec "$@"

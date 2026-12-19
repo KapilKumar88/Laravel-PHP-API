@@ -965,9 +965,9 @@ fetch(url, {
             &quot;created_at&quot;: &quot;2021-02-14 13:49:55&quot;,
             &quot;updated_at&quot;: &quot;2021-02-14 13:49:55&quot;,
             &quot;file_url&quot;: [
-                &quot;http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png&quot;,
-                &quot;http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png&quot;,
-                &quot;http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv&quot;
+                &quot;http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&amp;signature=9f2c1e7a4b&quot;,
+                &quot;http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&amp;signature=9f2c1e7a4b&quot;,
+                &quot;http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&amp;signature=9f2c1e7a4b&quot;
             ]
         },
         {
@@ -1150,7 +1150,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phpa8ke78fef4393jAGaEB" </code></pre></div>
+    --form "files[]=@/tmp/phpomma63d68cag0GbEieo" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1196,9 +1196,9 @@ fetch(url, {
         &quot;created_at&quot;: &quot;2021-05-16 11:46:55&quot;,
         &quot;id&quot;: 116,
         &quot;file_url&quot;: [
-            &quot;http://laravel-api.test/storage/task-116/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png&quot;,
-            &quot;http://laravel-api.test/storage/task-116/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png&quot;,
-            &quot;http://laravel-api.test/storage/task-116/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv&quot;
+            &quot;http://laravel-api.test/storage/task-116/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&amp;signature=9f2c1e7a4b&quot;,
+            &quot;http://laravel-api.test/storage/task-116/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&amp;signature=9f2c1e7a4b&quot;,
+            &quot;http://laravel-api.test/storage/task-116/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&amp;signature=9f2c1e7a4b&quot;
         ]
     }
 }</code>
@@ -1600,7 +1600,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/php9heg3vq7do1r2HDgcJC" </code></pre></div>
+    --form "files[]=@/tmp/phpuo8551s6vck7dpkpFpp" </code></pre></div>
 
 
 <div class="javascript-example">

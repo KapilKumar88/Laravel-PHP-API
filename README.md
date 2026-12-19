@@ -64,7 +64,6 @@ Then:
     composer install
     php artisan key:generate
     php artisan migrate --seed
-    php artisan storage:link
     php artisan serve
 
 To run the tests with option 3 or 4, first create an empty MySQL database named `laravel_testing`. With option 3 it already exists.
@@ -72,4 +71,4 @@ To run the tests with option 3 or 4, first create an empty MySQL database named 
 ### 4. Without Docker
 
 1. Copy `.env.example` to `.env` and edit the database credentials.
-2. Run `composer install`, `php artisan key:generate`, `php artisan migrate --seed`, `php artisan storage:link` and `php artisan serve`.
+2. Run `composer install`, `php artisan key:generate`, `php artisan migrate --seed` and `php artisan serve`.

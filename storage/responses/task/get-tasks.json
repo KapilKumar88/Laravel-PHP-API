@@ -11,9 +11,9 @@
             "created_at": "2021-02-14 13:49:55",
             "updated_at": "2021-02-14 13:49:55",
             "file_url": [
-                "http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png",
-                "http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png",
-                "http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv"
+                "http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b",
+                "http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b",
+                "http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b"
               ]
         },
         {
