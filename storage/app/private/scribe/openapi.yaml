@@ -80,18 +80,18 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'The name field is required. (and 2 more errors)'
                   errors:
                     name:
                       - 'The name field is required.'
                     email:
-                      - 'The E-Mail Address field is required.'
+                      - 'The email field is required.'
                     password:
-                      - 'The Password field is required.'
+                      - 'The password field is required.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'The name field is required. (and 2 more errors)'
                   errors:
                     type: object
                     properties:
@@ -104,13 +104,13 @@ paths:
                       email:
                         type: array
                         example:
-                          - 'The E-Mail Address field is required.'
+                          - 'The email field is required.'
                         items:
                           type: string
                       password:
                         type: array
                         example:
-                          - 'The Password field is required.'
+                          - 'The password field is required.'
                         items:
                           type: string
         500:
@@ -229,31 +229,43 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'The email field is required. (and 1 more error)'
                   errors:
                     email:
-                      - 'The E-Mail Address field is required.'
+                      - 'The email field is required.'
                     password:
-                      - 'The Password field is required.'
+                      - 'The password field is required.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'The email field is required. (and 1 more error)'
                   errors:
                     type: object
                     properties:
                       email:
                         type: array
                         example:
-                          - 'The E-Mail Address field is required.'
+                          - 'The email field is required.'
                         items:
                           type: string
                       password:
                         type: array
                         example:
-                          - 'The Password field is required.'
+                          - 'The password field is required.'
                         items:
                           type: string
+        429:
+          description: 'Too many attempts'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
         500:
           description: 'Internal server error'
           content:
@@ -325,21 +337,21 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'The email field is required.'
                   errors:
                     email:
-                      - 'The E-Mail Address field is required.'
+                      - 'The email field is required.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'The email field is required.'
                   errors:
                     type: object
                     properties:
                       email:
                         type: array
                         example:
-                          - 'The E-Mail Address field is required.'
+                          - 'The email field is required.'
                         items:
                           type: string
         500:
@@ -729,23 +741,23 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'The title field is required. (and 1 more error)'
                   errors:
                     title:
-                      - 'The Title field is required.'
+                      - 'The title field is required.'
                     description:
                       - 'The Description field is required.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'The title field is required. (and 1 more error)'
                   errors:
                     type: object
                     properties:
                       title:
                         type: array
                         example:
-                          - 'The Title field is required.'
+                          - 'The title field is required.'
                         items:
                           type: string
                       description:
@@ -974,23 +986,23 @@ paths:
               schema:
                 type: object
                 example:
-                  message: 'The given data was invalid.'
+                  message: 'The title field is required. (and 1 more error)'
                   errors:
                     title:
-                      - 'The Title field is required.'
+                      - 'The title field is required.'
                     description:
                       - 'The Description field is required.'
                 properties:
                   message:
                     type: string
-                    example: 'The given data was invalid.'
+                    example: 'The title field is required. (and 1 more error)'
                   errors:
                     type: object
                     properties:
                       title:
                         type: array
                         example:
-                          - 'The Title field is required.'
+                          - 'The title field is required.'
                         items:
                           type: string
                       description:

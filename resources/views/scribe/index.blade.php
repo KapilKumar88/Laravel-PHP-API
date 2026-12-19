@@ -224,16 +224,16 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;The name field is required. (and 2 more errors)&quot;,
     &quot;errors&quot;: {
         &quot;name&quot;: [
             &quot;The name field is required.&quot;
         ],
         &quot;email&quot;: [
-            &quot;The E-Mail Address field is required.&quot;
+            &quot;The email field is required.&quot;
         ],
         &quot;password&quot;: [
-            &quot;The Password field is required.&quot;
+            &quot;The password field is required.&quot;
         ]
     }
 }</code>
@@ -447,15 +447,24 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;The email field is required. (and 1 more error)&quot;,
     &quot;errors&quot;: {
         &quot;email&quot;: [
-            &quot;The E-Mail Address field is required.&quot;
+            &quot;The email field is required.&quot;
         ],
         &quot;password&quot;: [
-            &quot;The Password field is required.&quot;
+            &quot;The password field is required.&quot;
         ]
     }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (429, Too many attempts):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Too Many Attempts.&quot;
 }</code>
  </pre>
             <blockquote>
@@ -630,10 +639,10 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;The email field is required.&quot;,
     &quot;errors&quot;: {
         &quot;email&quot;: [
-            &quot;The E-Mail Address field is required.&quot;
+            &quot;The email field is required.&quot;
         ]
     }
 }</code>
@@ -1217,10 +1226,10 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;The title field is required. (and 1 more error)&quot;,
     &quot;errors&quot;: {
         &quot;title&quot;: [
-            &quot;The Title field is required.&quot;
+            &quot;The title field is required.&quot;
         ],
         &quot;description&quot;: [
             &quot;The Description field is required.&quot;
@@ -1671,10 +1680,10 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;message&quot;: &quot;The title field is required. (and 1 more error)&quot;,
     &quot;errors&quot;: {
         &quot;title&quot;: [
-            &quot;The Title field is required.&quot;
+            &quot;The title field is required.&quot;
         ],
         &quot;description&quot;: [
             &quot;The Description field is required.&quot;

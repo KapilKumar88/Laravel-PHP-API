@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "5f52e1b1-a533-4cba-8905-2a0e1ecbfa63",
+        "_postman_id": "35701239-49c0-4e7f-9035-f1330e9f615f",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -58,7 +58,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"name\": [\r\n            \"The name field is required.\"\r\n        ],\r\n        \"email\": [\r\n            \"The E-Mail Address field is required.\"\r\n        ],\r\n        \"password\": [\r\n            \"The Password field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "body": "{\n    \"message\": \"The name field is required. (and 2 more errors)\",\n    \"errors\": {\n        \"name\": [\n            \"The name field is required.\"\n        ],\n        \"email\": [\n            \"The email field is required.\"\n        ],\n        \"password\": [\n            \"The password field is required.\"\n        ]\n    }\n}",
                             "name": "Validation error"
                         },
                         {
@@ -120,8 +120,14 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"email\": [\r\n            \"The E-Mail Address field is required.\"\r\n        ],\r\n        \"password\": [\r\n            \"The Password field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "body": "{\n    \"message\": \"The email field is required. (and 1 more error)\",\n    \"errors\": {\n        \"email\": [\n            \"The email field is required.\"\n        ],\n        \"password\": [\n            \"The password field is required.\"\n        ]\n    }\n}",
                             "name": "Validation error"
+                        },
+                        {
+                            "header": [],
+                            "code": 429,
+                            "body": "{\n    \"message\": \"Too Many Attempts.\"\n}\n",
+                            "name": "Too many attempts"
                         },
                         {
                             "header": [],
@@ -170,7 +176,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"email\": [\r\n            \"The E-Mail Address field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "body": "{\n    \"message\": \"The email field is required.\",\n    \"errors\": {\n        \"email\": [\n            \"The email field is required.\"\n        ]\n    }\n}",
                             "name": "Validation error"
                         },
                         {
@@ -323,7 +329,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"title\": [\r\n            \"The Title field is required.\"\r\n        ],\r\n        \"description\": [\r\n            \"The Description field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "body": "{\n    \"message\": \"The title field is required. (and 1 more error)\",\n    \"errors\": {\n        \"title\": [\n            \"The title field is required.\"\n        ],\n        \"description\": [\n            \"The Description field is required.\"\n        ]\n    }\n}",
                             "name": "Validation errors"
                         },
                         {
@@ -460,7 +466,7 @@
                         {
                             "header": [],
                             "code": 422,
-                            "body": "{\r\n    \"message\": \"The given data was invalid.\",\r\n    \"errors\": {\r\n        \"title\": [\r\n            \"The Title field is required.\"\r\n        ],\r\n        \"description\": [\r\n            \"The Description field is required.\"\r\n        ]\r\n    }\r\n}",
+                            "body": "{\n    \"message\": \"The title field is required. (and 1 more error)\",\n    \"errors\": {\n        \"title\": [\n            \"The title field is required.\"\n        ],\n        \"description\": [\n            \"The Description field is required.\"\n        ]\n    }\n}",
                             "name": "Validation errors"
                         },
                         {

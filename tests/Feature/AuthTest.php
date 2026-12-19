@@ -72,6 +72,28 @@ class AuthTest extends TestCase
         $this->postJson('/api/v1/login', [])->assertStatus(422)->assertJsonValidationErrors(['email', 'password']);
     }
 
+    public function test_login_is_rate_limited_per_email_and_ip()
+    {
+        $this->user();
+        $attempt = ['email' => self::EMAIL, 'password' => 'wrongpass1'];
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/v1/login', $attempt)->assertStatus(401);
+        }
+
+        $this->postJson('/api/v1/login', ['email' => strtoupper(self::EMAIL)] + $attempt)->assertStatus(429);
+        $this->postJson('/api/v1/login', ['email' => 'nobody@gmail.com'] + $attempt)->assertStatus(404);
+    }
+
+    public function test_password_reset_submission_is_rate_limited()
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/reset-password', [])->assertStatus(302);
+        }
+
+        $this->post('/reset-password', [])->assertStatus(429);
+    }
+
     public function test_logout_revokes_only_the_current_token()
     {
         $user = $this->user();
