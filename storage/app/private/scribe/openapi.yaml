@@ -148,8 +148,8 @@ paths:
                   example: b
                 email:
                   type: string
-                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
-                  example: zbailey@example.net
+                  description: 'Must be a valid email address, up to 255 characters.'
+                  example: someone@example.com
                 password:
                   type: string
                   description: 'Must be at least 8 characters.'
@@ -385,8 +385,8 @@ paths:
               properties:
                 email:
                   type: string
-                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
-                  example: gbailey@example.net
+                  description: 'Must be a valid email address, up to 255 characters.'
+                  example: someone@example.com
               required:
                 - email
       security: []

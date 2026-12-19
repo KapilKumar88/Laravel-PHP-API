@@ -27,7 +27,7 @@ php artisan scribe:generate     # regenerate API docs
 
 `vendor/bin/pint` formats code (`--test` only reports). The existing files have not been reformatted.
 
-Feature tests use the MySQL database `laravel_testing` (created by `docker/mysql-init.sql` on a fresh volume). Keep MySQL: see the status gotcha below. Tests of the email rules do a real DNS lookup.
+Feature tests use the MySQL database `laravel_testing` (created by `docker/mysql-init.sql` on a fresh volume). Keep MySQL: see the status gotcha below.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ Controller actions wrap their body in `try/catch` and call `sendInternalError` i
 - Task `status`: requests validate lowercase (`open`, `in_progress`, `close`) while the MySQL enum and the create default are uppercase. This depends on MySQL's case-insensitive enums; SQLite would reject the lowercase values.
 - `TaskApiRequest` switches rules by HTTP method. `status` is **required** on PUT/PATCH and optional on POST.
 - `title` uses `alpha_dash`, so spaces are rejected; `name` on register does too.
-- Register and forgot-password validate `email:rfc,dns`, which needs working DNS.
+- Register and forgot-password validate with `Email::default()` (set in `AppServiceProvider`), which needs working DNS for the MX check. Tests skip that check.
 - Passing `$conditions` to `BaseRepository::delete()` fails, because it calls `destroy()` on a query builder.
 
 ## API docs

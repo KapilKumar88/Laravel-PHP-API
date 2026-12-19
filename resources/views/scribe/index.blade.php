@@ -170,7 +170,7 @@ application by entering the email, name, password</p>
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
-    \"email\": \"zbailey@example.net\",
+    \"email\": \"someone@example.com\",
     \"password\": \"-0pBNvYgxw\"
 }"
 </code></pre></div>
@@ -188,7 +188,7 @@ const headers = {
 
 let body = {
     "name": "b",
-    "email": "zbailey@example.net",
+    "email": "someone@example.com",
     "password": "-0pBNvYgxw"
 };
 
@@ -341,10 +341,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-v1-register"
-               value="zbailey@example.net"
+               value="someone@example.com"
                data-component="body">
     <br>
-<p>Must be a valid email address. Must not be greater than 255 characters. Example: <code>zbailey@example.net</code></p>
+<p>Must be a valid email address, up to 255 characters. Example: <code>someone@example.com</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -595,7 +595,7 @@ by sending the link to user email</p>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"email\": \"gbailey@example.net\"
+    \"email\": \"someone@example.com\"
 }"
 </code></pre></div>
 
@@ -611,7 +611,7 @@ const headers = {
 };
 
 let body = {
-    "email": "gbailey@example.net"
+    "email": "someone@example.com"
 };
 
 fetch(url, {
@@ -738,10 +738,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="GETapi-v1-forgot-password"
-               value="gbailey@example.net"
+               value="someone@example.com"
                data-component="body">
     <br>
-<p>Must be a valid email address. Must not be greater than 255 characters. Example: <code>gbailey@example.net</code></p>
+<p>Must be a valid email address, up to 255 characters. Example: <code>someone@example.com</code></p>
         </div>
         </form>
 
@@ -1165,7 +1165,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/php4iok688f38783bGniik" </code></pre></div>
+    --form "files[]=@/tmp/phppdjdvlrg39062eEddIF" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1615,7 +1615,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phpuhumn84sl9rd6HEbnHm" </code></pre></div>
+    --form "files[]=@/tmp/php75rlh0jr5rb52lliAFG" </code></pre></div>
 
 
 <div class="javascript-example">

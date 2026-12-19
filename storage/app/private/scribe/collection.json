@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "7b84c87e-559b-4e17-8eb5-cac6f3251f29",
+        "_postman_id": "051051a9-0722-4619-9f3b-2b3deb492d13",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -41,7 +41,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"password\":\"-0pBNvYgxw\"}"
+                            "raw": "{\"name\":\"b\",\"email\":\"someone@example.com\",\"password\":\"-0pBNvYgxw\"}"
                         },
                         "description": "This endpoint helps you to register the user in the\napplication by entering the email, name, password",
                         "auth": {
@@ -159,7 +159,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"email\":\"gbailey@example.net\"}"
+                            "raw": "{\"email\":\"someone@example.com\"}"
                         },
                         "description": "This api endpoint help the user to reset password\nby sending the link to user email",
                         "auth": {

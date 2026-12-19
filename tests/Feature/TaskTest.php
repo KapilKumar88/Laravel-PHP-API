@@ -30,9 +30,7 @@ class TaskTest extends TestCase
 
     private function task(array $attributes = []): Task
     {
-        return Task::create($attributes + [
-            'user_id' => $this->user->id, 'title' => 'title', 'description' => 'description', 'status' => 'OPEN',
-        ]);
+        return Task::factory()->create($attributes + ['user_id' => $this->user->id, 'status' => 'OPEN']);
     }
 
     public function test_empty_list_is_successful()
@@ -152,6 +150,25 @@ class TaskTest extends TestCase
         $this->assertSame(0, Task::count());
     }
 
+    public function test_disallowed_file_type_is_rejected()
+    {
+        $this->post('/api/v1/task', [
+            'title' => 'first', 'description' => 'demo',
+            'files' => [UploadedFile::fake()->create('script.php', 1, 'application/x-php')],
+        ], ['Accept' => 'application/json'])->assertStatus(422)->assertJsonValidationErrors(['files.0']);
+    }
+
+    public function test_more_than_5_files_are_rejected()
+    {
+        $files = array_map(
+            fn (int $number) => UploadedFile::fake()->create("{$number}.txt", 1, 'text/plain'),
+            range(1, 6),
+        );
+
+        $this->post('/api/v1/task', ['title' => 'first', 'description' => 'demo', 'files' => $files], ['Accept' => 'application/json'])
+            ->assertStatus(422)->assertJsonValidationErrors(['files']);
+    }
+
     public function test_show()
     {
         $task = $this->task();
@@ -199,18 +216,14 @@ class TaskTest extends TestCase
     public function test_delete_removes_media_rows_and_files()
     {
         $task = $this->task();
-        $task->media()->create([
-            'file_name' => 'a.txt', 'original_file_name' => 'a.txt', 'mime_type' => 'text/plain',
-            'size' => 1, 'extension' => 'txt', 'path' => "task-{$task->id}/a.txt",
-        ]);
-
-        Storage::disk('local')->put("task-{$task->id}/a.txt", 'a');
+        $media = Media::factory()->for($task, 'model')->create();
+        Storage::disk('local')->put($media->path, 'a');
 
         $this->deleteJson("/api/v1/task/{$task->id}")
             ->assertStatus(200)->assertExactJson(['success' => true, 'message' => 'Task deleted successfully']);
 
         $this->assertNull(Task::find($task->id));
         $this->assertSame(0, Media::count());
-        Storage::disk('local')->assertMissing("task-{$task->id}/a.txt");
+        Storage::disk('local')->assertMissing($media->path);
     }
 }

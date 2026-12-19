@@ -21,6 +21,7 @@ class ForgotPasswordController extends Controller
      * @responseFile status=422 scenario="Validation error" responses/auth/forgot-password/validation-error.json
      * @responseFile status=500 scenario="Internal server error" responses/common/internal-server-error.json
      * @unauthenticated
+     * @bodyParam email string required Must be a valid email address, up to 255 characters. Example: someone@example.com
      *
      * @param App\Http\Requests\Api\V1\ForgotPasswordRequest $request
      * @return \Illuminate\Http\Response

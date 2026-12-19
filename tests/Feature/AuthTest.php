@@ -14,8 +14,7 @@ class AuthTest extends TestCase
 {
     use RefreshDatabase;
 
-    // The email rules do a real DNS lookup, so tests need a domain with MX records.
-    private const EMAIL = 'someone@gmail.com';
+    private const EMAIL = 'someone@example.com';
 
     private function user(): User
     {
@@ -81,7 +80,7 @@ class AuthTest extends TestCase
 
         $this->postJson('/api/v1/login', ['email' => self::EMAIL, 'password' => 'wrongpass1'])
             ->assertStatus(401)->assertExactJson(['success' => false, 'message' => 'Credentials does not match']);
-        $this->postJson('/api/v1/login', ['email' => 'nobody@gmail.com', 'password' => 'password123'])
+        $this->postJson('/api/v1/login', ['email' => 'nobody@example.com', 'password' => 'password123'])
             ->assertStatus(404)->assertExactJson(['success' => false, 'message' => 'User does not exists']);
         $this->postJson('/api/v1/login', [])->assertStatus(422)->assertJsonValidationErrors(['email', 'password']);
     }
@@ -96,7 +95,7 @@ class AuthTest extends TestCase
         }
 
         $this->postJson('/api/v1/login', ['email' => strtoupper(self::EMAIL)] + $attempt)->assertStatus(429);
-        $this->postJson('/api/v1/login', ['email' => 'nobody@gmail.com'] + $attempt)->assertStatus(404);
+        $this->postJson('/api/v1/login', ['email' => 'nobody@example.com'] + $attempt)->assertStatus(404);
     }
 
     public function test_password_reset_submission_is_rate_limited()
@@ -142,7 +141,7 @@ class AuthTest extends TestCase
 
     public function test_forgot_password_unknown_email()
     {
-        $this->getJson('/api/v1/forgot-password?email=nobody@gmail.com')->assertStatus(404);
+        $this->getJson('/api/v1/forgot-password?email=nobody@example.com')->assertStatus(404);
     }
 
     public function test_password_can_be_reset_from_the_web_form()

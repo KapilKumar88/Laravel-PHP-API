@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Email;
 
 class RegisterApiRequest extends FormRequest
 {
@@ -25,7 +26,7 @@ class RegisterApiRequest extends FormRequest
     {
         return [
             'name'      => 'required|max:255|string|alpha_dash',
-            'email'     => 'required|max:255|email:rfc,dns|unique:users',
+            'email'     => ['required', 'max:255', Email::default(), 'unique:users'],
             'password'  => 'required|string|min:8'
         ];
     }
