@@ -142,6 +142,14 @@ class TaskTest extends TestCase
         $this->assertSame('CLOSE', $task->fresh()->status);
     }
 
+    public function test_update_rejects_null_title_and_description()
+    {
+        $task = $this->task();
+
+        $this->putJson("/api/v1/task/{$task->id}", ['title' => null, 'description' => null, 'status' => 'open'])
+            ->assertStatus(422)->assertJsonValidationErrors(['title', 'description']);
+    }
+
     public function test_update_requires_status()
     {
         $task = $this->task();
