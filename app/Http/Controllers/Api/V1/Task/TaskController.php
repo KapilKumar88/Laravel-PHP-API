@@ -30,10 +30,10 @@ class TaskController extends Controller
      * Task List
      * 
      * This API endpoint is used to get the list of all
-     * task created by the user
+     * task created by the user, 15 per page
+     * @queryParam page integer Page number. Example: 1
      * @responseFile status=200 scenario="On Success" responses/task/get-tasks.json
      * @responseFile status=401 scenario="Unauthorized" responses/common/unauthenticated.json
-     * @responseFile status=404 scenario="Not found" responses/common/error.json
      * @responseFile status=500 scenario="Internal server error" responses/common/internal-server-error.json
      *
      * @return \Illuminate\Http\Response
@@ -41,14 +41,14 @@ class TaskController extends Controller
     public function index()
     {
         try {
-            $tasks = $this->taskRespository->get([
-                                            'user_id' => Auth::id()
-                                        ]);
-            if($tasks->count() > 0){
-                return $this->sendResponse('Tasks retrived successfully', $tasks);
-            }else{
-                return $this->sendError('No task found');
-            }
+            $tasks = $this->taskRespository->paginate(['user_id' => Auth::id()], ['media']);
+
+            return $this->sendResponse('Tasks retrived successfully', $tasks->items(), HTTP_OK, [
+                'current_page' => $tasks->currentPage(),
+                'last_page' => $tasks->lastPage(),
+                'per_page' => $tasks->perPage(),
+                'total' => $tasks->total(),
+            ]);
         } catch (\Throwable $th) {
             return $this->sendInternalError([
                                     'class'     => __CLASS__,

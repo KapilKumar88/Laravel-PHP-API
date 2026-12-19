@@ -7,6 +7,7 @@ use App\Models\Task;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -34,9 +35,38 @@ class TaskTest extends TestCase
         ]);
     }
 
-    public function test_empty_list_is_404()
+    public function test_empty_list_is_successful()
     {
-        $this->getJson('/api/v1/task')->assertStatus(404)->assertExactJson(['success' => false, 'message' => 'No task found']);
+        $this->getJson('/api/v1/task')->assertStatus(200)->assertExactJson([
+            'success' => true,
+            'message' => 'Tasks retrived successfully',
+            'data' => [],
+            'meta' => ['current_page' => 1, 'last_page' => 1, 'per_page' => 15, 'total' => 0],
+        ]);
+    }
+
+    public function test_list_is_paginated()
+    {
+        for ($i = 0; $i < 16; $i++) {
+            $this->task();
+        }
+
+        $this->getJson('/api/v1/task')->assertStatus(200)->assertJsonCount(15, 'data')
+            ->assertJsonPath('meta', ['current_page' => 1, 'last_page' => 2, 'per_page' => 15, 'total' => 16]);
+        $this->getJson('/api/v1/task?page=2')->assertStatus(200)->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', Task::max('id'));
+    }
+
+    public function test_list_loads_attachments_in_one_query()
+    {
+        $this->task();
+        $this->task();
+        DB::enableQueryLog();
+
+        $this->getJson('/api/v1/task')->assertStatus(200);
+
+        $mediaQueries = array_filter(DB::getQueryLog(), fn (array $query): bool => str_contains($query['query'], '`media`'));
+        $this->assertCount(1, $mediaQueries);
     }
 
     public function test_list_only_shows_own_tasks()

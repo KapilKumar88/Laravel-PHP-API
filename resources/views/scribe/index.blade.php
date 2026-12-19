@@ -913,7 +913,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 </p>
 
 <p>This API endpoint is used to get the list of all
-task created by the user</p>
+task created by the user, 15 per page</p>
 
 <span id="example-requests-GETapi-v1-task">
 <blockquote>Example request:</blockquote>
@@ -921,7 +921,7 @@ task created by the user</p>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/task" \
+    --get "http://localhost:8000/api/v1/task?page=1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -931,6 +931,12 @@ task created by the user</p>
     <pre><code class="language-javascript">const url = new URL(
     "http://localhost:8000/api/v1/task"
 );
+
+const params = {
+    "page": "1",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
 
 const headers = {
     "Authorization": "Bearer {YOUR_AUTH_KEY}",
@@ -1010,7 +1016,13 @@ fetch(url, {
             &quot;updated_at&quot;: &quot;2021-02-14 13:50:02&quot;,
             &quot;file_url&quot;: []
         }
-    ]
+    ],
+    &quot;meta&quot;: {
+        &quot;current_page&quot;: 1,
+        &quot;last_page&quot;: 1,
+        &quot;per_page&quot;: 15,
+        &quot;total&quot;: 5
+    }
 }</code>
  </pre>
             <blockquote>
@@ -1020,16 +1032,6 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;message&quot;: &quot;Unauthenticated.&quot;
-}</code>
- </pre>
-            <blockquote>
-            <p>Example response (404, Not found):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;success&quot;: false,
-    &quot;message&quot;: &quot;Fail&quot;
 }</code>
  </pre>
             <blockquote>
@@ -1127,7 +1129,20 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page"                data-endpoint="GETapi-v1-task"
+               value="1"
+               data-component="query">
+    <br>
+<p>Page number. Example: <code>1</code></p>
+            </div>
+                </form>
 
                     <h2 id="task-POSTapi-v1-task">Create Task</h2>
 
@@ -1150,7 +1165,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phpefeap42qtm758KCloJD" </code></pre></div>
+    --form "files[]=@/tmp/php4iok688f38783bGniik" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -1600,7 +1615,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --form "title=architecto"\
     --form "description=Eius et animi quos velit et."\
     --form "status=architecto"\
-    --form "files[]=@/tmp/phpvh6v4p3hriqlbjNoonE" </code></pre></div>
+    --form "files[]=@/tmp/phpuhumn84sl9rd6HEbnHm" </code></pre></div>
 
 
 <div class="javascript-example">

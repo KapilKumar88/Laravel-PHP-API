@@ -20,7 +20,7 @@ class ErrorLoggingTest extends TestCase
     {
         Sanctum::actingAs(User::factory()->create());
         $this->mock(TaskRepositoryInterface::class)
-            ->shouldReceive('get')->andThrow(new Error('type error'));
+            ->shouldReceive('paginate')->andThrow(new Error('type error'));
 
         $response = $this->getJson('/api/v1/task')->assertStatus(500);
 
@@ -34,7 +34,7 @@ class ErrorLoggingTest extends TestCase
         config(['logging.channels.customerrorlog.path' => $logFile]);
         Sanctum::actingAs(User::factory()->create());
         $this->mock(TaskRepositoryInterface::class)
-            ->shouldReceive('get')->andThrow(new RuntimeException('task lookup failed'));
+            ->shouldReceive('paginate')->andThrow(new RuntimeException('task lookup failed'));
         ErrorLog::creating(fn () => throw new RuntimeException('error_logs unavailable'));
 
         $this->getJson('/api/v1/task')

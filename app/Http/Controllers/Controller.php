@@ -15,9 +15,10 @@ abstract class Controller
      *
      * @param  string  $message
      * @param  array  $data
+     * @param  array<string, int>|null  $meta  pagination details
      * @return JsonResponse
      */
-    public function sendResponse($message, $data = null, $code = HTTP_OK)
+    public function sendResponse($message, $data = null, $code = HTTP_OK, ?array $meta = null)
     {
         $res = [
             'success' => true,
@@ -26,6 +27,10 @@ abstract class Controller
 
         if ($data !== null) {
             $res['data'] = $data;
+        }
+
+        if ($meta !== null) {
+            $res['meta'] = $meta;
         }
 
         return Response::json($res, $code);

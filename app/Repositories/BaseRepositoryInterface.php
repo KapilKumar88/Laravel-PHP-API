@@ -2,6 +2,8 @@
 
 namespace App\Repositories;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
 
 interface BaseRepositoryInterface
 {
@@ -23,6 +25,8 @@ interface BaseRepositoryInterface
     public function exists(array $conditions): bool;
 
     public function first(array $conditions);
+
+    public function paginate(array $conditions = [], array $with = [], int $perPage = 15): LengthAwarePaginator;
 }
 
 

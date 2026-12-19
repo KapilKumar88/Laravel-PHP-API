@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Laravel API Documentation",
-        "_postman_id": "25899995-acf8-4e04-956b-bf6d657838d9",
+        "_postman_id": "7b84c87e-559b-4e17-8eb5-cac6f3251f29",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -243,8 +243,15 @@
                         "url": {
                             "host": "{{baseUrl}}",
                             "path": "api\/v1\/task",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/v1\/task"
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v1\/task?page=1"
                         },
                         "method": "GET",
                         "header": [
@@ -258,13 +265,13 @@
                             }
                         ],
                         "body": null,
-                        "description": "This API endpoint is used to get the list of all\ntask created by the user"
+                        "description": "This API endpoint is used to get the list of all\ntask created by the user, 15 per page"
                     },
                     "response": [
                         {
                             "header": [],
                             "code": 200,
-                            "body": "{\n    \"success\": true,\n    \"message\": \"Tasks retrived successfully\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"user_id\": 20,\n            \"title\": \"Sit.\",\n            \"description\": \"I wonder what they said. The executioner's.\",\n            \"status\": \"IN_PROGRESS\",\n            \"created_at\": \"2021-02-14 13:49:55\",\n            \"updated_at\": \"2021-02-14 13:49:55\",\n            \"file_url\": [\n                \"http:\/\/laravel-api.test\/storage\/task-1\/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b\",\n                \"http:\/\/laravel-api.test\/storage\/task-1\/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b\",\n                \"http:\/\/laravel-api.test\/storage\/task-1\/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b\"\n              ]\n        },\n        {\n            \"id\": 16,\n            \"user_id\": 20,\n            \"title\": \"Maiores.\",\n            \"description\": \"March Hare. The Hatter opened his eyes very wide on hearing this.\",\n            \"status\": \"OPEN\",\n            \"created_at\": \"2021-02-14 13:49:56\",\n            \"updated_at\": \"2021-02-14 13:49:56\",\n            \"file_url\": []\n        },\n        {\n            \"id\": 29,\n            \"user_id\": 20,\n            \"title\": \"Id.\",\n            \"description\": \"Duchess. 'Everything's got a moral, if only you can have no answers.' 'If you please.\",\n            \"status\": \"OPEN\",\n            \"created_at\": \"2021-02-14 13:49:57\",\n            \"updated_at\": \"2021-02-14 13:49:57\",\n            \"file_url\": []\n        },\n        {\n            \"id\": 71,\n            \"user_id\": 20,\n            \"title\": \"Incidunt maiores.\",\n            \"description\": \"Queen, 'and he shall tell you my.\",\n            \"status\": \"CLOSE\",\n            \"created_at\": \"2021-02-14 13:50:00\",\n            \"updated_at\": \"2021-02-14 13:50:00\",\n            \"file_url\": []\n        },\n        {\n            \"id\": 96,\n            \"user_id\": 20,\n            \"title\": \"Asperiores.\",\n            \"description\": \"Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned.\",\n            \"status\": \"IN_PROGRESS\",\n            \"created_at\": \"2021-02-14 13:50:02\",\n            \"updated_at\": \"2021-02-14 13:50:02\",\n            \"file_url\": []\n        }\n    ]\n}",
+                            "body": "{\n    \"success\": true,\n    \"message\": \"Tasks retrived successfully\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"user_id\": 20,\n            \"title\": \"Sit.\",\n            \"description\": \"I wonder what they said. The executioner's.\",\n            \"status\": \"IN_PROGRESS\",\n            \"created_at\": \"2021-02-14 13:49:55\",\n            \"updated_at\": \"2021-02-14 13:49:55\",\n            \"file_url\": [\n                \"http:\/\/laravel-api.test\/storage\/task-1\/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b\",\n                \"http:\/\/laravel-api.test\/storage\/task-1\/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b\",\n                \"http:\/\/laravel-api.test\/storage\/task-1\/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b\"\n              ]\n        },\n        {\n            \"id\": 16,\n            \"user_id\": 20,\n            \"title\": \"Maiores.\",\n            \"description\": \"March Hare. The Hatter opened his eyes very wide on hearing this.\",\n            \"status\": \"OPEN\",\n            \"created_at\": \"2021-02-14 13:49:56\",\n            \"updated_at\": \"2021-02-14 13:49:56\",\n            \"file_url\": []\n        },\n        {\n            \"id\": 29,\n            \"user_id\": 20,\n            \"title\": \"Id.\",\n            \"description\": \"Duchess. 'Everything's got a moral, if only you can have no answers.' 'If you please.\",\n            \"status\": \"OPEN\",\n            \"created_at\": \"2021-02-14 13:49:57\",\n            \"updated_at\": \"2021-02-14 13:49:57\",\n            \"file_url\": []\n        },\n        {\n            \"id\": 71,\n            \"user_id\": 20,\n            \"title\": \"Incidunt maiores.\",\n            \"description\": \"Queen, 'and he shall tell you my.\",\n            \"status\": \"CLOSE\",\n            \"created_at\": \"2021-02-14 13:50:00\",\n            \"updated_at\": \"2021-02-14 13:50:00\",\n            \"file_url\": []\n        },\n        {\n            \"id\": 96,\n            \"user_id\": 20,\n            \"title\": \"Asperiores.\",\n            \"description\": \"Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned.\",\n            \"status\": \"IN_PROGRESS\",\n            \"created_at\": \"2021-02-14 13:50:02\",\n            \"updated_at\": \"2021-02-14 13:50:02\",\n            \"file_url\": []\n        }\n    ],\n    \"meta\": {\n        \"current_page\": 1,\n        \"last_page\": 1,\n        \"per_page\": 15,\n        \"total\": 5\n    }\n}",
                             "name": "On Success"
                         },
                         {
@@ -272,12 +279,6 @@
                             "code": 401,
                             "body": "{\r\n    \"message\": \"Unauthenticated.\"\r\n}",
                             "name": "Unauthorized"
-                        },
-                        {
-                            "header": [],
-                            "code": 404,
-                            "body": "{\r\n    \"success\": false,\r\n    \"message\": \"Fail\"\r\n}",
-                            "name": "Not found"
                         },
                         {
                             "header": [],

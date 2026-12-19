@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Repositories\BaseRepositoryInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
 
 class BaseRepository implements BaseRepositoryInterface
@@ -127,6 +128,21 @@ class BaseRepository implements BaseRepositoryInterface
         }
 
         return $query->first();
+    }
+
+    /**
+     * get one page of models, oldest first
+     *
+     * @param  array<string, mixed>  $conditions
+     * @param  array<int, string>  $with  relations to eager load
+     */
+    public function paginate(array $conditions = [], array $with = [], int $perPage = 15): LengthAwarePaginator
+    {
+        return $this->model->newQuery()
+            ->with($with)
+            ->where($conditions)
+            ->orderBy($this->model->getKeyName())
+            ->paginate($perPage);
     }
 }
 

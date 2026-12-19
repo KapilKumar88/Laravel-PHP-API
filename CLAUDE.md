@@ -41,7 +41,7 @@ API routes live in `routes/api.php` under `/api/v1`, with controllers in `App\Ht
 
 **Responses:** every controller returns through the helpers in the base `Controller`:
 
-- `sendResponse($message, $data, $code)` → `{success: true, message, data?}`
+- `sendResponse($message, $data, $code)` → `{success: true, message, data?, meta?}` (`meta` holds pagination details)
 - `sendError($message, $code, $data)` → `{success: false, message, data?}`; `$code` defaults to **404**
 - `sendInternalError(['class', 'function', 'message'])` → writes an `error_logs` row and returns only its `error_id` to the client. If that write fails, it logs to `storage/logs/error_log.log`.
 
@@ -51,7 +51,7 @@ Controller actions wrap their body in `try/catch` and call `sendInternalError` i
 
 **Globals:** `app/Constants/constants.php` (autoloaded through composer) defines the `HTTP_*` status constants, `UPLOAD_DISK` and `UPLOAD_URL_MINUTES`. `app/Helpers/helpers.php` is also autoloaded.
 
-**File uploads:** `Media` is a polymorphic (`model`) attachment. `TaskController::uploadTaskFiles` stores files under `task-{id}/` on `UPLOAD_DISK` (private). `Task` appends a `file_url` array of signed links that expire after 30 minutes and hides the `media` relation, so serializing a list of tasks queries media once per task. Deleting a task removes its `Media` rows and files through model events.
+**File uploads:** `Media` is a polymorphic (`model`) attachment. `TaskController::uploadTaskFiles` stores files under `task-{id}/` on `UPLOAD_DISK` (private). `Task` appends a `file_url` array of signed links that expire after 30 minutes and hides the `media` relation, so eager load `media` when serializing a list of tasks (the task list does). Deleting a task removes its `Media` rows and files through model events.
 
 ## Gotchas
 
