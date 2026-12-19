@@ -19,5 +19,5 @@ Route::get('/', function () {
 });
 
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showForm'])->middleware('guest')->name('password.reset');
-Route::post('reset-password', [ForgotPasswordController::class,'formSubmission'])->name('password.request');
+Route::post('reset-password', [ForgotPasswordController::class,'formSubmission'])->middleware('throttle:password-reset')->name('password.request');
 Route::get('success', [ForgotPasswordController::class,'success'])->name('success');

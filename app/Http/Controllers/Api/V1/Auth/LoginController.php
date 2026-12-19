@@ -21,7 +21,7 @@ class LoginController extends Controller
      * @responseFile status=200 scenario="On success" responses/auth/login/success.json
      * @responseFile status=422 scenario="Validation error" responses/auth/login/validation.json
      * @responseFile status=401 scenario="Unauthorized" responses/auth/login/unauthorized.json
-     * @responseFile status=404 scenario="Not found" responses/auth/login/not-found.json
+     * @responseFile status=429 scenario="Too many attempts" responses/auth/login/too-many-attempts.json
      * @responseFile status=500 scenario="Internal server error" responses/common/internal-server-error.json
      * 
      * @param  App\Http\Requests\Api\V1\LoginApiRequest  $request
@@ -35,7 +35,10 @@ class LoginController extends Controller
             $user = User::where('email', $validatedRequest['email'])->first();
 
             if($user === null){
-                return $this->sendError('User does not exists');
+                // Hash anyway, so an unknown email takes as long as a wrong password.
+                Hash::make($validatedRequest['password']);
+
+                return $this->sendError('Credentials does not match', HTTP_UNAUTHORIZED);
             }
 
             if(Hash::check($validatedRequest['password'], $user->password)){
@@ -44,7 +47,7 @@ class LoginController extends Controller
             }else{
                 return $this->sendError('Credentials does not match', HTTP_UNAUTHORIZED);
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                             'class' => __CLASS__,
                             'function' => __FUNCTION__,
@@ -79,7 +82,7 @@ class LoginController extends Controller
             }else{
                 return $this->sendError('Something went wrong plrase try again.', HTTP_SERVICE_UNAVAILABLE);
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                                 'class' => __CLASS__,
                                 'function' => __FUNCTION__,

@@ -18,6 +18,7 @@ class RegisterController extends Controller
      * This endpoint helps you to register the user in the
      * application by entering the email, name, password 
      * @unauthenticated
+     * @bodyParam email string required Must be a valid email address, up to 255 characters. Example: someone@example.com
      * @responseFile status=201 scenario="On success" responses/auth/register/success.json
      * @responseFile status=422 scenario="Validation error" responses/auth/register/validation-error.json
      * @responseFile status=500 scenario="Internal server error" responses/common/internal-server-error.json
@@ -34,7 +35,7 @@ class RegisterController extends Controller
             $user = $userRepository->create($validatedRequest);
             return $this->sendResponse('User registered successfully', $user, HTTP_CREATED);
 
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
            return $this->sendInternalError([
                                         'class'     => __CLASS__,
                                         'function'  => __FUNCTION__,

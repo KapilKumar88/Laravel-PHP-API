@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Arr;
 
@@ -17,7 +18,7 @@ class TaskFactory extends Factory
 
     /**
      * Statu allowed in database
-     * 
+     *
      * @var array
      */
     protected $status = ['open', 'in_progress', 'close'];
@@ -30,10 +31,10 @@ class TaskFactory extends Factory
     public function definition()
     {
         return [
-            'user_id' => rand(1, 20),
-            'title' => $this->faker->sentence(1),
-            'description' => $this->faker->realText(rand(20, 150)),
-            'status' => Arr::random($this->status)
+            'user_id' => User::factory(),
+            'title' => fake()->sentence(1),
+            'description' => fake()->realText(rand(20, 150)),
+            'status' => Arr::random($this->status),
         ];
     }
 }

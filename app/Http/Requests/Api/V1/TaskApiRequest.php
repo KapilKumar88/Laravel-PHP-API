@@ -26,11 +26,11 @@ class TaskApiRequest extends FormRequest
     {
         if(in_array(strtolower(request()->method()), ['put', 'patch'])){
             return [
-                'title'         => 'nullable|max:255|alpha_dash',
-                'description'   => 'nullable|max:255|string',
+                'title'         => 'sometimes|required|max:255|alpha_dash',
+                'description'   => 'sometimes|required|max:255|string',
                 'status'        => ['required', Rule::in(['open', 'in_progress', 'close'])],
                 'files'          => 'nullable|array|max:5',
-                'files.*'        => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,csv,xls,xlsx,txt',
+                'files.*'        => 'required|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,csv,xls,xlsx,txt|max:2048',
             ];
         }else{
             return [
@@ -38,7 +38,7 @@ class TaskApiRequest extends FormRequest
                 'description'   => 'required|max:255|string',
                 'status'        => ['nullable', Rule::in(['open', 'in_progress', 'close'])],
                 'files'          => 'nullable|array|max:5',
-                'files.*'        => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,csv,xls,xlsx,txt',
+                'files.*'        => 'required|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx,csv,xls,xlsx,txt|max:2048',
             ];
         }
     }

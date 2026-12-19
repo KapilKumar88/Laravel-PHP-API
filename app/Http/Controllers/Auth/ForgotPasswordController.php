@@ -38,15 +38,21 @@ class ForgotPasswordController extends Controller
                     ])->save();
 
                     $user->setRememberToken(Str::random(60));
+                    $user->tokens()->delete();
 
                     event(new PasswordReset($user));
                 }
             );
 
+            // Report an unknown email like a bad token, so the form does not reveal accounts.
+            if ($status === Password::INVALID_USER) {
+                $status = Password::INVALID_TOKEN;
+            }
+
             return $status == Password::PASSWORD_RESET
                         ? redirect()->route('success')->with('status', __($status))
                         : back()->withErrors(['email' => [__($status)]]);
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return back()->with('fail', 'Internal server error.');
         }
     }

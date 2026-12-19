@@ -1,8 +1,8 @@
 {
-    "message": "The given data was invalid.",
+    "message": "The email field is required.",
     "errors": {
         "email": [
-            "The E-Mail Address field is required."
+            "The email field is required."
         ]
     }
 }

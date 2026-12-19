@@ -1,0 +1,1249 @@
+openapi: 3.0.3
+info:
+  title: 'Laravel API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+tags:
+  -
+    name: Authentication
+    description: ''
+  -
+    name: Task
+    description: ''
+  -
+    name: User
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'You can retrieve your token by visiting your dashboard and clicking <b>Generate API token</b>.'
+security:
+  -
+    default: []
+paths:
+  /api/v1/register:
+    post:
+      summary: Register
+      operationId: register
+      description: "This endpoint helps you to register the user in the\napplication by entering the email, name, password"
+      parameters: []
+      responses:
+        201:
+          description: 'On success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'User registered successfully'
+                  data:
+                    name: client
+                    email: client@mail.com
+                    updated_at: '2021-02-14 14:15:49'
+                    created_at: '2021-02-14 14:15:49'
+                    id: 23
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'User registered successfully'
+                  data:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: client
+                      email:
+                        type: string
+                        example: client@mail.com
+                      updated_at:
+                        type: string
+                        example: '2021-02-14 14:15:49'
+                      created_at:
+                        type: string
+                        example: '2021-02-14 14:15:49'
+                      id:
+                        type: integer
+                        example: 23
+        422:
+          description: 'Validation error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The name field is required. (and 2 more errors)'
+                  errors:
+                    name:
+                      - 'The name field is required.'
+                    email:
+                      - 'The email field is required.'
+                    password:
+                      - 'The password field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The name field is required. (and 2 more errors)'
+                  errors:
+                    type: object
+                    properties:
+                      name:
+                        type: array
+                        example:
+                          - 'The name field is required.'
+                        items:
+                          type: string
+                      email:
+                        type: array
+                        example:
+                          - 'The email field is required.'
+                        items:
+                          type: string
+                      password:
+                        type: array
+                        example:
+                          - 'The password field is required.'
+                        items:
+                          type: string
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must contain only letters, numbers, dashes and underscores. Must not be greater than 255 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address, up to 255 characters.'
+                  example: someone@example.com
+                password:
+                  type: string
+                  description: 'Must be at least 8 characters.'
+                  example: '-0pBNvYgxw'
+              required:
+                - name
+                - email
+                - password
+      security: []
+  /api/v1/login:
+    post:
+      summary: Login
+      operationId: login
+      description: "This api endpoint help Login user to application by entering the email\nand password"
+      parameters: []
+      responses:
+        200:
+          description: 'On success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Login successfull'
+                  data:
+                    token: 2|Vltso7paTw28uJ0BXtSuaEDVOTTC9Ro08jVvwjqn
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Login successfull'
+                  data:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        example: 2|Vltso7paTw28uJ0BXtSuaEDVOTTC9Ro08jVvwjqn
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Credentials does not match'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Credentials does not match'
+        422:
+          description: 'Validation error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The email field is required. (and 1 more error)'
+                  errors:
+                    email:
+                      - 'The email field is required.'
+                    password:
+                      - 'The password field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The email field is required. (and 1 more error)'
+                  errors:
+                    type: object
+                    properties:
+                      email:
+                        type: array
+                        example:
+                          - 'The email field is required.'
+                        items:
+                          type: string
+                      password:
+                        type: array
+                        example:
+                          - 'The password field is required.'
+                        items:
+                          type: string
+        429:
+          description: 'Too many attempts'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Too Many Attempts.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Too Many Attempts.'
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+              required:
+                - email
+                - password
+      security: []
+  /api/v1/forgot-password:
+    get:
+      summary: 'Forgot Password'
+      operationId: forgotPassword
+      description: "This api endpoint help the user to reset password\nby sending the link to user email"
+      parameters: []
+      responses:
+        200:
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'If that email address is registered, we have sent it a password reset link.'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'If that email address is registered, we have sent it a password reset link.'
+        422:
+          description: 'Validation error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The email field is required.'
+                  errors:
+                    email:
+                      - 'The email field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The email field is required.'
+                  errors:
+                    type: object
+                    properties:
+                      email:
+                        type: array
+                        example:
+                          - 'The email field is required.'
+                        items:
+                          type: string
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address, up to 255 characters.'
+                  example: someone@example.com
+              required:
+                - email
+      security: []
+  /api/v1/logout:
+    get:
+      summary: Logout
+      operationId: logout
+      description: 'This api endpoint revoke the access token provides by login api'
+      parameters: []
+      responses:
+        200:
+          description: 'On success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Logout successfully'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Logout successfully'
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+        503:
+          description: 'Service Unavailable'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Something went wrong please try again.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Something went wrong please try again.'
+      tags:
+        - Authentication
+  /api/v1/task:
+    get:
+      summary: 'Task List'
+      operationId: taskList
+      description: "This API endpoint is used to get the list of all\ntask created by the user, 15 per page"
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'Page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page number.'
+            example: 1
+      responses:
+        200:
+          description: 'On Success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Tasks retrived successfully'
+                  data:
+                    -
+                      id: 1
+                      user_id: 20
+                      title: Sit.
+                      description: "I wonder what they said. The executioner's."
+                      status: IN_PROGRESS
+                      created_at: '2021-02-14 13:49:55'
+                      updated_at: '2021-02-14 13:49:55'
+                      file_url:
+                        - 'http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b'
+                        - 'http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b'
+                        - 'http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b'
+                    -
+                      id: 16
+                      user_id: 20
+                      title: Maiores.
+                      description: 'March Hare. The Hatter opened his eyes very wide on hearing this.'
+                      status: OPEN
+                      created_at: '2021-02-14 13:49:56'
+                      updated_at: '2021-02-14 13:49:56'
+                      file_url: []
+                    -
+                      id: 29
+                      user_id: 20
+                      title: Id.
+                      description: "Duchess. 'Everything's got a moral, if only you can have no answers.' 'If you please."
+                      status: OPEN
+                      created_at: '2021-02-14 13:49:57'
+                      updated_at: '2021-02-14 13:49:57'
+                      file_url: []
+                    -
+                      id: 71
+                      user_id: 20
+                      title: 'Incidunt maiores.'
+                      description: "Queen, 'and he shall tell you my."
+                      status: CLOSE
+                      created_at: '2021-02-14 13:50:00'
+                      updated_at: '2021-02-14 13:50:00'
+                      file_url: []
+                    -
+                      id: 96
+                      user_id: 20
+                      title: Asperiores.
+                      description: "Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned."
+                      status: IN_PROGRESS
+                      created_at: '2021-02-14 13:50:02'
+                      updated_at: '2021-02-14 13:50:02'
+                      file_url: []
+                  meta:
+                    current_page: 1
+                    last_page: 1
+                    per_page: 15
+                    total: 5
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Tasks retrived successfully'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        user_id: 20
+                        title: Sit.
+                        description: "I wonder what they said. The executioner's."
+                        status: IN_PROGRESS
+                        created_at: '2021-02-14 13:49:55'
+                        updated_at: '2021-02-14 13:49:55'
+                        file_url:
+                          - 'http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b'
+                          - 'http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b'
+                          - 'http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b'
+                      -
+                        id: 16
+                        user_id: 20
+                        title: Maiores.
+                        description: 'March Hare. The Hatter opened his eyes very wide on hearing this.'
+                        status: OPEN
+                        created_at: '2021-02-14 13:49:56'
+                        updated_at: '2021-02-14 13:49:56'
+                        file_url: []
+                      -
+                        id: 29
+                        user_id: 20
+                        title: Id.
+                        description: "Duchess. 'Everything's got a moral, if only you can have no answers.' 'If you please."
+                        status: OPEN
+                        created_at: '2021-02-14 13:49:57'
+                        updated_at: '2021-02-14 13:49:57'
+                        file_url: []
+                      -
+                        id: 71
+                        user_id: 20
+                        title: 'Incidunt maiores.'
+                        description: "Queen, 'and he shall tell you my."
+                        status: CLOSE
+                        created_at: '2021-02-14 13:50:00'
+                        updated_at: '2021-02-14 13:50:00'
+                        file_url: []
+                      -
+                        id: 96
+                        user_id: 20
+                        title: Asperiores.
+                        description: "Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned."
+                        status: IN_PROGRESS
+                        created_at: '2021-02-14 13:50:02'
+                        updated_at: '2021-02-14 13:50:02'
+                        file_url: []
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        user_id:
+                          type: integer
+                          example: 20
+                        title:
+                          type: string
+                          example: Sit.
+                        description:
+                          type: string
+                          example: "I wonder what they said. The executioner's."
+                        status:
+                          type: string
+                          example: IN_PROGRESS
+                        created_at:
+                          type: string
+                          example: '2021-02-14 13:49:55'
+                        updated_at:
+                          type: string
+                          example: '2021-02-14 13:49:55'
+                        file_url:
+                          type: array
+                          example:
+                            - 'http://laravel-api.test/storage/task-1/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b'
+                            - 'http://laravel-api.test/storage/task-1/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b'
+                            - 'http://laravel-api.test/storage/task-1/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b'
+                          items:
+                            type: string
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 15
+                      total:
+                        type: integer
+                        example: 5
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Task
+    post:
+      summary: 'Create Task'
+      operationId: createTask
+      description: 'This API endpoint is used to create the task'
+      parameters: []
+      responses:
+        200:
+          description: 'On Success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Task created successfully'
+                  data:
+                    title: veritatis
+                    description: qui
+                    status: open
+                    user_id: 21
+                    updated_at: '2021-05-16 11:46:55'
+                    created_at: '2021-05-16 11:46:55'
+                    id: 116
+                    file_url:
+                      - 'http://laravel-api.test/storage/task-116/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b'
+                      - 'http://laravel-api.test/storage/task-116/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b'
+                      - 'http://laravel-api.test/storage/task-116/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Task created successfully'
+                  data:
+                    type: object
+                    properties:
+                      title:
+                        type: string
+                        example: veritatis
+                      description:
+                        type: string
+                        example: qui
+                      status:
+                        type: string
+                        example: open
+                      user_id:
+                        type: integer
+                        example: 21
+                      updated_at:
+                        type: string
+                        example: '2021-05-16 11:46:55'
+                      created_at:
+                        type: string
+                        example: '2021-05-16 11:46:55'
+                      id:
+                        type: integer
+                        example: 116
+                      file_url:
+                        type: array
+                        example:
+                          - 'http://laravel-api.test/storage/task-116/XRoN2PApVqoYzgkqAeIyhUAIWW2kL2z8UDtPT1K1.png?expiration=1621166815&signature=9f2c1e7a4b'
+                          - 'http://laravel-api.test/storage/task-116/Fbq2eRBCts2Z1UZ6SpxqV4OF9fccuRuVz6Zg2tST.png?expiration=1621166815&signature=9f2c1e7a4b'
+                          - 'http://laravel-api.test/storage/task-116/i3stjCwXnrW76mPRCnvmPVdkfNZ69OyBXRkAWVQ2.csv?expiration=1621166815&signature=9f2c1e7a4b'
+                        items:
+                          type: string
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        422:
+          description: 'Validation errors'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The title field is required. (and 1 more error)'
+                  errors:
+                    title:
+                      - 'The title field is required.'
+                    description:
+                      - 'The Description field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The title field is required. (and 1 more error)'
+                  errors:
+                    type: object
+                    properties:
+                      title:
+                        type: array
+                        example:
+                          - 'The title field is required.'
+                        items:
+                          type: string
+                      description:
+                        type: array
+                        example:
+                          - 'The Description field is required.'
+                        items:
+                          type: string
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Title of the task'
+                  example: architecto
+                description:
+                  type: string
+                  description: 'Description of the task'
+                  example: 'Eius et animi quos velit et.'
+                status:
+                  type: string
+                  description: 'Status of the task and the value must be one of <code>open</code>, <code>in_progress</code>, or <code>close</code>.'
+                  example: architecto
+                  nullable: true
+                files:
+                  type: array
+                  description: 'Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).'
+                  items:
+                    type: string
+                    format: binary
+              required:
+                - title
+                - description
+                - status
+  '/api/v1/task/{id}':
+    get:
+      summary: 'Show Task'
+      operationId: showTask
+      description: "This API endpoint is used to show a particular task\nof the user"
+      parameters: []
+      responses:
+        200:
+          description: 'On Success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Task details fetched successfully'
+                  data:
+                    id: 96
+                    user_id: 20
+                    title: Asperiores.
+                    description: "Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned."
+                    status: IN_PROGRESS
+                    created_at: '2021-02-14 13:50:02'
+                    updated_at: '2021-02-14 13:50:02'
+                    file_url: []
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Task details fetched successfully'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 96
+                      user_id:
+                        type: integer
+                        example: 20
+                      title:
+                        type: string
+                        example: Asperiores.
+                      description:
+                        type: string
+                        example: "Dormouse sulkily remarked, 'If you can't be civil, you'd better leave off,' said the youth, 'as I mentioned."
+                      status:
+                        type: string
+                        example: IN_PROGRESS
+                      created_at:
+                        type: string
+                        example: '2021-02-14 13:50:02'
+                      updated_at:
+                        type: string
+                        example: '2021-02-14 13:50:02'
+                      file_url:
+                        type: array
+                        example: []
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        404:
+          description: 'Not found'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Task does not exists'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Task does not exists'
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Task
+    put:
+      summary: 'Edit/Update Task'
+      operationId: editUpdateTask
+      description: 'This API endpoint update the specific task details in storage.'
+      parameters: []
+      responses:
+        200:
+          description: 'On Success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Task details updated successfully'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Task details updated successfully'
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        404:
+          description: 'Not found'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Task not found'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Task not found'
+        422:
+          description: 'Validation errors'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'The title field is required. (and 1 more error)'
+                  errors:
+                    title:
+                      - 'The title field is required.'
+                    description:
+                      - 'The Description field is required.'
+                properties:
+                  message:
+                    type: string
+                    example: 'The title field is required. (and 1 more error)'
+                  errors:
+                    type: object
+                    properties:
+                      title:
+                        type: array
+                        example:
+                          - 'The title field is required.'
+                        items:
+                          type: string
+                      description:
+                        type: array
+                        example:
+                          - 'The Description field is required.'
+                        items:
+                          type: string
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - Task
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Title of the task'
+                  example: architecto
+                description:
+                  type: string
+                  description: 'Description of the task'
+                  example: 'Eius et animi quos velit et.'
+                status:
+                  type: string
+                  description: 'Status of the task and the value must be one of <code>open</code>, <code>in_progress</code>, or <code>close</code>.'
+                  example: architecto
+                  nullable: true
+                files:
+                  type: array
+                  description: 'Up to 5 files, 2 MB each (jpg, jpeg, png, gif, pdf, doc, docx, csv, xls, xlsx, txt).'
+                  items:
+                    type: string
+                    format: binary
+              required:
+                - status
+    delete:
+      summary: 'Delete Task'
+      operationId: deleteTask
+      description: 'This API endpoint delete the task'
+      parameters: []
+      responses:
+        200:
+          description: 'On Success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Task deleted successfully'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Task deleted successfully'
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        404:
+          description: 'Not found'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Task not found'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Task not found'
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+        503:
+          description: 'Service unavailable'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Something went wrong please try again'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Something went wrong please try again'
+      tags:
+        - Task
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the task.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+      -
+        in: path
+        name: task
+        description: 'The ID of the task.'
+        example: 16
+        required: true
+        schema:
+          type: integer
+  /api/v1/user:
+    get:
+      summary: Profile
+      operationId: profile
+      description: 'Show user profile'
+      parameters: []
+      responses:
+        200:
+          description: 'On success'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'User profile retrived successfully'
+                  data:
+                    id: 20
+                    name: 'Nathanael Brown'
+                    email: heath78@example.net
+                    email_verified_at: '2021-02-14T13:49:53.000000Z'
+                    created_at: '2021-02-14 13:49:55'
+                    updated_at: '2021-02-14 13:49:55'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'User profile retrived successfully'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 20
+                      name:
+                        type: string
+                        example: 'Nathanael Brown'
+                      email:
+                        type: string
+                        example: heath78@example.net
+                      email_verified_at:
+                        type: string
+                        example: '2021-02-14T13:49:53.000000Z'
+                      created_at:
+                        type: string
+                        example: '2021-02-14 13:49:55'
+                      updated_at:
+                        type: string
+                        example: '2021-02-14 13:49:55'
+        401:
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+        500:
+          description: 'Internal server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Internal server error.'
+                  error_id: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Internal server error.'
+                  error_id:
+                    type: string
+                    example: 7c4a15e1-7b8a-4556-a1f4-e8fa7fed71d2
+      tags:
+        - User

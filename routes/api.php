@@ -23,7 +23,7 @@ Route::group(['prefix' => 'v1'], function(){
     /** Register Route **/
     Route::post('register', RegisterController::class);
     /** Login Route **/
-    Route::post('login', [LoginController::class, 'login']);
+    Route::post('login', [LoginController::class, 'login'])->middleware('throttle:login');
     /**Password reset route */
     Route::get('forgot-password', ForgotPasswordController::class);
     

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Email;
 
 class ForgotPasswordApiRequest extends FormRequest
 {
@@ -24,7 +25,7 @@ class ForgotPasswordApiRequest extends FormRequest
     public function rules()
     {
         return [
-            'email' => 'required|max:255|email:rfc,dns'
+            'email' => ['required', 'max:255', Email::default()]
         ];
     }
 }
