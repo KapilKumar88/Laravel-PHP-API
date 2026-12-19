@@ -45,7 +45,7 @@ class LoginController extends Controller
             }else{
                 return $this->sendError('Credentials does not match', HTTP_UNAUTHORIZED);
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                             'class' => __CLASS__,
                             'function' => __FUNCTION__,
@@ -80,7 +80,7 @@ class LoginController extends Controller
             }else{
                 return $this->sendError('Something went wrong plrase try again.', HTTP_SERVICE_UNAVAILABLE);
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                                 'class' => __CLASS__,
                                 'function' => __FUNCTION__,

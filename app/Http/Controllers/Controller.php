@@ -74,7 +74,7 @@ abstract class Controller
             ];
 
             return Response::json($res, HTTP_INTERNAL_SERVER_ERROR);
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             Log::channel('customerrorlog')
                 ->info('Exception in sendInternalError function in controller class and below is the error which is not logged in the error log table.', [
                     __CLASS__,

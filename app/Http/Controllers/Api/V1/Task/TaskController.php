@@ -49,7 +49,7 @@ class TaskController extends Controller
             }else{
                 return $this->sendError('No task found');
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                                     'class'     => __CLASS__,
                                     'function'  => __FUNCTION__,
@@ -88,7 +88,7 @@ class TaskController extends Controller
             }            
 
             return $this->sendResponse('Task created successfully', $task, HTTP_CREATED);
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                                     'class'     => __CLASS__,
                                     'function'  => __FUNCTION__,
@@ -123,7 +123,7 @@ class TaskController extends Controller
             }else{
                 return $this->sendError('Task does not exists');
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                         'class'     => __CLASS__,
                         'function'  => __FUNCTION__,
@@ -169,7 +169,7 @@ class TaskController extends Controller
             }
 
 
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                         'class'     => __CLASS__,
                         'function'  => __FUNCTION__,
@@ -211,7 +211,7 @@ class TaskController extends Controller
                 return $this->sendError('Task not found');
             }
 
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                         'class'     => __CLASS__,
                         'function'  => __FUNCTION__,

@@ -47,7 +47,7 @@ class ForgotPasswordController extends Controller
             return $status == Password::PASSWORD_RESET
                         ? redirect()->route('success')->with('status', __($status))
                         : back()->withErrors(['email' => [__($status)]]);
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return back()->with('fail', 'Internal server error.');
         }
     }

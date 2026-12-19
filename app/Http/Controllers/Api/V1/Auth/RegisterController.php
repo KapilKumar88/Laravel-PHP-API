@@ -34,7 +34,7 @@ class RegisterController extends Controller
             $user = $userRepository->create($validatedRequest);
             return $this->sendResponse('User registered successfully', $user, HTTP_CREATED);
 
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
            return $this->sendInternalError([
                                         'class'     => __CLASS__,
                                         'function'  => __FUNCTION__,

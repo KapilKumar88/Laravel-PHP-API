@@ -114,6 +114,14 @@ class TaskTest extends TestCase
         Storage::disk('public')->assertExists('avatar.txt');
     }
 
+    public function test_null_file_entry_is_rejected_before_the_task_is_saved()
+    {
+        $this->postJson('/api/v1/task', ['title' => 'first', 'description' => 'demo', 'files' => [null]])
+            ->assertStatus(422)->assertJsonValidationErrors(['files.0']);
+
+        $this->assertSame(0, Task::count());
+    }
+
     public function test_show()
     {
         $task = $this->task();

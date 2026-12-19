@@ -22,7 +22,7 @@ class ProfileController extends Controller
     {
         try {
             return $this->sendResponse('User profile retrived successfully', request()->user());
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                                     'class'     => __CLASS__,
                                     'function'  => __FUNCTION__,

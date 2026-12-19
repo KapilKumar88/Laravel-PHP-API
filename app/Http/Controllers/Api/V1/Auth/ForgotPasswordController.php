@@ -45,7 +45,7 @@ class ForgotPasswordController extends Controller
             }else{
                 return $this->sendError('We can\'t find a user with that email address.');
             }
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
             return $this->sendInternalError([
                                 'class' => __CLASS__,
                                 'function' => __FUNCTION__,
