@@ -1,4 +1,4 @@
-## Laravel 13 + Sanctum
+## Laravel 13 + Sanctum ![Status: completed](https://img.shields.io/badge/status-completed-brightgreen)
 
 It is demo project for demonstrating the RESTfull api with laravel and sanctum and uses scribe package to create the api documentaion.
 
